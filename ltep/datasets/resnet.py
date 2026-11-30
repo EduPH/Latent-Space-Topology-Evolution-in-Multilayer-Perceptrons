@@ -527,11 +527,16 @@ def run_model(depth, seeds, prep="pca", full=True, layer_stride=1):
     b0_path = f"resnet{depth}_betti0_{prep}.png"
     plots.plot_betti0_diagnostic(last_latents, last_eps, layer_names=last_names,
                                  path=_out(b0_path))
+    # Trajectory flow across blocks (H0 communities of the pullback tower)
+    tr_path = f"resnet{depth}_trajectory_{prep}.png"
+    plots.plot_trajectory_flow(last_latents, last_eps, layer_names=last_names,
+                               trees=last_conv.get("pullback_trees"),
+                               d_star=last_conv.get("d_star"), path=_out(tr_path))
     # Per-layer LINEAR-PROBE baseline (comparison ask): where does linear
     # separability saturate, vs the topological d*?  Computed once per model.
     probe = linear_probe_per_layer(model, last_names, d_mode, depth)
 
-    print(f"     saved {bc_path}, {ld_path}, {b0_path}")
+    print(f"     saved {bc_path}, {ld_path}, {b0_path}, {tr_path}")
     return dict(depth=depth, n_reps=n_blocks + 1, d_star=d_mode,
                 d_agreement=agreement, d_mean=d_mean, d_std=d_std,
                 R_mean=R_mean, R_std=R_std, R_vals=[int(r) for r in Rs],
@@ -571,6 +576,55 @@ def plot_family(results, path="resnet_family_dstar_runtime.png"):
     print(f"\nsaved {path}")
 
 
+# pretrained CIFAR-10 top-1 accuracies (chenyaofo/pytorch-cifar-models), used as the
+# ground-truth cost of simplification.
+TOP1 = {20: 92.6, 32: 93.5, 44: 94.0, 56: 94.4}
+
+
+def family_simplification(results, path="resnet_family_simplification.png"):
+    """Treat the family as MUTUAL SIMPLIFICATIONS (no retrain): map each model's collapsed
+    (topological) depth to the nearest shallower trained member; the gap in pretrained
+    top-1 is the accuracy cost. Points below the diagonal indicate redundancy."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    rows = sorted(results, key=lambda r: r["n_reps"])
+    print("\n" + "=" * 78)
+    print("FAMILY AS MUTUAL SIMPLIFICATION  (shallower members = ground-truth collapses)")
+    print("=" * 78)
+    print(f"  {'model':<10}{'reps':>5}{'R':>7}{'collapsed':>10}{'top1':>7}   simplifies toward")
+    for r in rows:
+        cd = r.get("collapsed_mean", float("nan"))
+        R = r.get("R_mean", float("nan"))
+        t1 = TOP1.get(r["depth"])
+        cands = [x for x in rows if x["n_reps"] <= r["n_reps"]]
+        nearest = min(cands, key=lambda x: abs(x["n_reps"] - cd)) if cands else r
+        if nearest["depth"] == r["depth"] or abs(nearest["n_reps"] - cd) > 1.5:
+            note = "itself (uses its depth)"
+        else:
+            dacc = t1 - TOP1.get(nearest["depth"], t1)
+            note = f"ResNet-{nearest['depth']}  (cost {dacc:+.1f} pp top1)"
+        print(f"  ResNet-{r['depth']:<4}{r['n_reps']:>5}{R:>7.1f}{cd:>10.1f}"
+              f"{(t1 if t1 is not None else float('nan')):>7.1f}   {note}")
+
+    reps = [r["n_reps"] for r in rows]
+    cds = [r.get("collapsed_mean", np.nan) for r in rows]
+    fig, ax = plt.subplots(figsize=(6.6, 4.4))
+    ax.plot(reps, reps, "--", color="0.6", label="uses full depth (collapsed = reps)")
+    ax.plot(reps, cds, "o-", color="tab:blue", label="collapsed depth (reps $-$ R)")
+    for x in reps:
+        ax.axhline(x, color="0.9", lw=1, zorder=0)
+    for r, c in zip(rows, cds):
+        ax.annotate(f"ResNet-{r['depth']}\n{TOP1.get(r['depth'])}%",
+                    (r["n_reps"], c), fontsize=7, ha="left", va="bottom")
+    ax.set_xlabel("# representations (architecture depth)")
+    ax.set_ylabel("collapsed depth (topological stages)")
+    ax.set_title("ResNet family as mutual simplification")
+    ax.legend(fontsize=8, loc="upper left")
+    fig.tight_layout(); fig.savefig(_out(path), dpi=150); plt.close(fig)
+    print(f"  saved {path}")
+
+
 def main(depths, seeds, prep="pca", scaling=True, layer_stride=1):
     results = [run_model(d, seeds, prep=prep, layer_stride=layer_stride)
                for d in depths]
@@ -595,6 +649,7 @@ def main(depths, seeds, prep="pca", scaling=True, layer_stride=1):
     print("  pruning. R/collapsed are read at the chosen layer-stride.")
     if len(results) >= 2:
         plot_family(results)
+        family_simplification(results)
 
     if scaling:
         # complexity + subsample-robustness on the smallest model (cheapest)

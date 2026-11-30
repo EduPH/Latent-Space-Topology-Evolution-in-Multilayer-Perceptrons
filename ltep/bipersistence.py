@@ -107,13 +107,32 @@ def bipersistence_band(latents, eps_chosen, t_grid=None, read_idx=None):
     # reference at t closest to 1
     t1 = int(np.argmin([abs(t - 1.0) for t in t_grid]))
     ref = actives[t1]
+    # strict stability: fraction of the band with the SAME active-transition SET as t=1
     stability = float(np.mean([a == ref for a in actives]))
+    # R-stable sub-band: the widest contiguous run of t with constant R value; if several
+    # tie, prefer the one containing t=1. The more meaningful robustness summary than the
+    # strict set-match, since merge LOCATIONS can shift while the count R is stable.
+    best = (0, 0)                                     # (start, end) inclusive indices
+    i = 0
+    while i < len(Rs):
+        j = i
+        while j + 1 < len(Rs) and Rs[j + 1] == Rs[i]:
+            j += 1
+        run_len, best_len = j - i + 1, best[1] - best[0] + 1
+        contains1 = i <= t1 <= j
+        best_contains1 = best[0] <= t1 <= best[1]
+        if run_len > best_len or (run_len == best_len and contains1 and not best_contains1):
+            best = (i, j)
+        i = j + 1
+    R_stable_band = [t_grid[best[0]], t_grid[best[1]]]
     return dict(t_grid=t_grid, read_idx=list(read_idx),
                 beta0_surface=[list(map(int, row)) for row in surface],
                 R=[int(r) for r in Rs], collapsed=[int(c) for c in colls],
                 active_transitions=[list(a) for a in actives],
                 R_at_t1=int(Rs[t1]), stability=stability,
-                R_min=int(min(Rs)), R_max=int(max(Rs)))
+                R_min=int(min(Rs)), R_max=int(max(Rs)),
+                R_stable_band=R_stable_band, R_stable_value=int(Rs[best[0]]),
+                R_stable_contains_t1=bool(best[0] <= t1 <= best[1]))
 
 
 def plot_bipersistence_band(band, path, title="", layer_names=None):
