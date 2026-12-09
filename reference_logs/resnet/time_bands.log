@@ -1,0 +1,28 @@
+Using cache found in /home/edu/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+  ResNet-20 seed 0: extract 0.09s  band 19.1s  persistence 0.11s  R=0
+  ResNet-20 seed 1: extract 0.09s  band 18.5s  persistence 0.07s  R=4
+  ResNet-20 seed 2: extract 0.09s  band 18.9s  persistence 0.13s  R=0
+  ResNet-20 seed 3: extract 0.08s  band 18.8s  persistence 0.05s  R=0
+  ResNet-20 seed 4: extract 0.09s  band 18.7s  persistence 0.12s  R=1
+MEDIAN ResNet-20: extract 0.09s | band 18.8s | persistence 0.11s | band+persistence 18.9s | R mean 1.0
+Using cache found in /home/edu/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+  ResNet-32 seed 0: extract 0.14s  band 30.6s  persistence 0.14s  R=2
+  ResNet-32 seed 1: extract 0.13s  band 29.9s  persistence 0.18s  R=2
+  ResNet-32 seed 2: extract 0.13s  band 30.6s  persistence 0.36s  R=2
+  ResNet-32 seed 3: extract 0.14s  band 30.6s  persistence 0.13s  R=0
+  ResNet-32 seed 4: extract 0.14s  band 30.0s  persistence 0.16s  R=4
+MEDIAN ResNet-32: extract 0.14s | band 30.6s | persistence 0.16s | band+persistence 30.7s | R mean 2.0
+Using cache found in /home/edu/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+  ResNet-44 seed 0: extract 0.19s  band 42.1s  persistence 0.21s  R=2
+  ResNet-44 seed 1: extract 0.19s  band 41.0s  persistence 0.28s  R=5
+  ResNet-44 seed 2: extract 0.19s  band 41.5s  persistence 0.36s  R=5
+  ResNet-44 seed 3: extract 0.18s  band 41.4s  persistence 0.23s  R=2
+  ResNet-44 seed 4: extract 0.18s  band 41.1s  persistence 0.22s  R=7
+MEDIAN ResNet-44: extract 0.19s | band 41.4s | persistence 0.23s | band+persistence 41.7s | R mean 4.2
+Using cache found in /home/edu/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+  ResNet-56 seed 0: extract 0.24s  band 52.8s  persistence 0.27s  R=7
+  ResNet-56 seed 1: extract 0.22s  band 51.9s  persistence 0.29s  R=13
+  ResNet-56 seed 2: extract 0.23s  band 53.0s  persistence 0.36s  R=3
+  ResNet-56 seed 3: extract 0.23s  band 53.2s  persistence 0.27s  R=7
+  ResNet-56 seed 4: extract 0.22s  band 52.3s  persistence 0.29s  R=10
+MEDIAN ResNet-56: extract 0.23s | band 52.8s | persistence 0.29s | band+persistence 53.1s | R mean 8.0

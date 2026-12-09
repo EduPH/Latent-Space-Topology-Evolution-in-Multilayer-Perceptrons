@@ -1,0 +1,3 @@
+Using cache found in /home/edu/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+ResNet-56 H0-edge band: 53.0 s
+ResNet-56 full band (H0+H1): 1874.4 s

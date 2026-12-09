@@ -1,0 +1,177 @@
+Using cache found in /home/edu/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Using cache found in /home/edu/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Using cache found in /home/edu/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+Using cache found in /home/edu/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+
+######################################################################
+# ResNet-20: 9 blocks -> 10 representations
+######################################################################
+  seed 0: R=0 collapsed=10 carrier=H1  total=64.07s
+  seed 1: R=4 collapsed=6 carrier=H1  total=63.74s
+  seed 2: R=0 collapsed=10 carrier=H1  total=64.15s
+  seed 3: R=0 collapsed=10 carrier=H1  total=63.83s
+  seed 4: R=1 collapsed=9 carrier=H1  total=63.76s
+
+  -> ResNet-20: redundancy R = 1.0+/-1.5, collapsed depth = 9.0+/-1.5 of 10 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+     carrier stability: {'H1': '5/5'}  (dominant H1: 5/5)
+     stage             median_s   med_MB
+     extract               0.09      0.0
+     epsilon              63.02      1.5
+     mlp_persistence       0.73      2.0
+     linear-probe test accuracy per layer:
+       layer1.0       0.382
+       layer1.1       0.428
+       layer1.2       0.430
+       layer2.0       0.566
+       layer2.1       0.596
+       layer2.2       0.662
+       layer3.0       0.748
+       layer3.1       0.894
+       layer3.2       0.918
+       logits         0.926
+     probe saturates by layer 8 (layer3.2); topological d*=8
+     saved /home/edu/ltep_repo/results/resnet/pca_d20-32-44-56_s5_a0.01_pc20_k1_20261209_064926/resnet20_linear_probe.png
+     saved resnet20_mlp_barcode.png, resnet20_layer_diagrams_pca.png, resnet20_betti0_pca.png
+
+######################################################################
+# ResNet-32: 15 blocks -> 16 representations
+######################################################################
+  seed 0: R=2 collapsed=14 carrier=H1  total=102.92s
+  seed 1: R=2 collapsed=14 carrier=H1  total=102.31s
+  seed 2: R=2 collapsed=14 carrier=H1  total=102.84s
+  seed 3: R=0 collapsed=16 carrier=H1  total=122.98s
+  seed 4: R=4 collapsed=12 carrier=H1  total=103.66s
+
+  -> ResNet-32: redundancy R = 2.0+/-1.3, collapsed depth = 14.0+/-1.3 of 16 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+     carrier stability: {'H1': '5/5'}  (dominant H1: 5/5)
+     stage             median_s   med_MB
+     extract               0.15      0.0
+     epsilon             101.66      1.5
+     mlp_persistence       1.04      2.5
+     linear-probe test accuracy per layer:
+       layer1.0       0.330
+       layer1.1       0.350
+       layer1.2       0.378
+       layer1.3       0.398
+       layer1.4       0.456
+       layer2.0       0.530
+       layer2.1       0.598
+       layer2.2       0.616
+       layer2.3       0.674
+       layer2.4       0.686
+       layer3.0       0.744
+       layer3.1       0.792
+       layer3.2       0.898
+       layer3.3       0.922
+       layer3.4       0.938
+       logits         0.934
+     probe saturates by layer 14 (layer3.4); topological d*=14
+     saved /home/edu/ltep_repo/results/resnet/pca_d20-32-44-56_s5_a0.01_pc20_k1_20261209_064926/resnet32_linear_probe.png
+     saved resnet32_mlp_barcode.png, resnet32_layer_diagrams_pca.png, resnet32_betti0_pca.png
+
+######################################################################
+# ResNet-44: 21 blocks -> 22 representations
+######################################################################
+  seed 0: R=2 collapsed=20 carrier=H1  total=140.68s
+  seed 1: R=5 collapsed=17 carrier=H1  total=139.59s
+  seed 2: R=5 collapsed=17 carrier=H1  total=140.32s
+  seed 3: R=2 collapsed=20 carrier=H1  total=141.24s
+  seed 4: R=7 collapsed=15 carrier=H1  total=139.42s
+
+  -> ResNet-44: redundancy R = 4.2+/-1.9, collapsed depth = 17.8+/-1.9 of 22 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+     carrier stability: {'H1': '5/5'}  (dominant H1: 5/5)
+     stage             median_s   med_MB
+     extract               0.20      0.0
+     epsilon             138.61      1.5
+     mlp_persistence       1.39      2.7
+     linear-probe test accuracy per layer:
+       layer1.0       0.326
+       layer1.1       0.348
+       layer1.2       0.378
+       layer1.3       0.392
+       layer1.4       0.414
+       layer1.5       0.438
+       layer1.6       0.452
+       layer2.0       0.546
+       layer2.1       0.572
+       layer2.2       0.594
+       layer2.3       0.602
+       layer2.4       0.624
+       layer2.5       0.652
+       layer2.6       0.684
+       layer3.0       0.760
+       layer3.1       0.770
+       layer3.2       0.816
+       layer3.3       0.842
+       layer3.4       0.908
+       layer3.5       0.932
+       layer3.6       0.928
+       logits         0.926
+     probe saturates by layer 19 (layer3.5); topological d*=20
+     saved /home/edu/ltep_repo/results/resnet/pca_d20-32-44-56_s5_a0.01_pc20_k1_20261209_064926/resnet44_linear_probe.png
+     saved resnet44_mlp_barcode.png, resnet44_layer_diagrams_pca.png, resnet44_betti0_pca.png
+
+######################################################################
+# ResNet-56: 27 blocks -> 28 representations
+######################################################################
+  seed 0: R=7 collapsed=21 carrier=H1  total=178.74s
+  seed 1: R=13 collapsed=15 carrier=H1  total=177.99s
+  seed 2: R=3 collapsed=25 carrier=H1  total=178.24s
+  seed 3: R=7 collapsed=21 carrier=H1  total=178.76s
+  seed 4: R=10 collapsed=18 carrier=H1  total=177.90s
+
+  -> ResNet-56: redundancy R = 8.0+/-3.3, collapsed depth = 20.0+/-3.3 of 28 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+     carrier stability: {'H1': '5/5'}  (dominant H1: 5/5)
+     stage             median_s   med_MB
+     extract               0.26      0.0
+     epsilon             176.41      1.5
+     mlp_persistence       1.77      3.0
+     linear-probe test accuracy per layer:
+       layer1.0       0.354
+       layer1.1       0.332
+       layer1.2       0.346
+       layer1.3       0.360
+       layer1.4       0.378
+       layer1.5       0.394
+       layer1.6       0.394
+       layer1.7       0.414
+       layer1.8       0.438
+       layer2.0       0.526
+       layer2.1       0.538
+       layer2.2       0.580
+       layer2.3       0.594
+       layer2.4       0.624
+       layer2.5       0.626
+       layer2.6       0.632
+       layer2.7       0.654
+       layer2.8       0.668
+       layer3.0       0.756
+       layer3.1       0.770
+       layer3.2       0.792
+       layer3.3       0.826
+       layer3.4       0.858
+       layer3.5       0.892
+       layer3.6       0.908
+       layer3.7       0.924
+       layer3.8       0.922
+       logits         0.926
+     probe saturates by layer 25 (layer3.7); topological d*=26
+     saved /home/edu/ltep_repo/results/resnet/pca_d20-32-44-56_s5_a0.01_pc20_k1_20261209_064926/resnet56_linear_probe.png
+     saved resnet56_mlp_barcode.png, resnet56_layer_diagrams_pca.png, resnet56_betti0_pca.png
+
+======================================================================
+RESNET FAMILY SUMMARY  (redundancy diagnostic, NOT a pruning claim)
+======================================================================
+  model       reps   R (mean+-std)       collapsed         carrier  probe@  persist_s
+  ResNet-20      10      1.0+/-1.5       9.0+/-1.5           H1:5/5       8       0.73
+  ResNet-32      16      2.0+/-1.3      14.0+/-1.3           H1:5/5      14       1.04
+  ResNet-44      22      4.2+/-1.9      17.8+/-1.9           H1:5/5      19       1.39
+  ResNet-56      28      8.0+/-3.3      20.0+/-3.3           H1:5/5      25       1.77
+
+  Reading: R is a SCALE-DEPENDENT count (governed by the per-layer epsilon /
+  alpha / bootstrap) and is noisy across input subsamples; the STABLE reading
+  is where merging concentrates (late blocks), corroborated by the linear
+  probe ('probe@' = layer where separability saturates). We do NOT claim
+  pruning. R/collapsed are read at the chosen layer-stride.
+
+saved resnet_family_dstar_runtime.png
