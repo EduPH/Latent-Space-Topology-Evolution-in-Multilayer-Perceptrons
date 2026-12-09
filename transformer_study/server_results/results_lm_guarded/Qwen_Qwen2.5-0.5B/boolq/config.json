@@ -1,0 +1,40 @@
+{
+  "arch": "lm",
+  "model_name": "Qwen/Qwen2.5-0.5B",
+  "vit_model": "aaraki/vit-base-patch16-224-in21k-finetuned-cifar10",
+  "dtype": "float32",
+  "device": "cuda",
+  "batch_size": 16,
+  "max_length": 128,
+  "tasks": [
+    "sst2",
+    "boolq"
+  ],
+  "n_examples": 2000,
+  "n_subsamples": 5,
+  "seed": 0,
+  "granularity": "sublayer",
+  "zscore_per_layer": false,
+  "layer_norm": "rms",
+  "preprocess": "per_layer",
+  "pca_dim": 10,
+  "alpha": 0.01,
+  "n_bootstrap": 100,
+  "clamp": "edge",
+  "output_cover": "prediction",
+  "probe_folds": 5,
+  "probe_on": "raw",
+  "ppl_dataset": "wikitext",
+  "ppl_tokens": 100000,
+  "n_random_baselines": 5,
+  "k_grid": [
+    2,
+    4,
+    6,
+    8,
+    12,
+    16,
+    24
+  ],
+  "out_dir": "results_lm_guarded"
+}

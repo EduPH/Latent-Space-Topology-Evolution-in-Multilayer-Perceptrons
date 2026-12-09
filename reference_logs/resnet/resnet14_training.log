@@ -1,0 +1,22 @@
+CIFAR ResNet: n=2 -> 6 BasicBlocks (14 layers), 0.18M params, device cuda
+  epoch   0/160: test top-1 54.58  (best 54.58)  [7s]
+  epoch  10/160: test top-1 78.58  (best 78.58)  [71s]
+  epoch  20/160: test top-1 77.53  (best 79.15)  [137s]
+  epoch  30/160: test top-1 77.91  (best 81.44)  [203s]
+  epoch  40/160: test top-1 72.76  (best 81.50)  [269s]
+  epoch  50/160: test top-1 78.55  (best 82.90)  [335s]
+  epoch  60/160: test top-1 81.68  (best 83.26)  [401s]
+  epoch  70/160: test top-1 84.11  (best 84.11)  [467s]
+  epoch  80/160: test top-1 83.81  (best 85.22)  [533s]
+  epoch  90/160: test top-1 85.80  (best 85.80)  [599s]
+  epoch 100/160: test top-1 87.05  (best 87.27)  [664s]
+  epoch 110/160: test top-1 85.84  (best 87.70)  [731s]
+  epoch 120/160: test top-1 88.65  (best 88.65)  [797s]
+  epoch 130/160: test top-1 90.04  (best 90.04)  [863s]
+  epoch 140/160: test top-1 90.41  (best 90.59)  [929s]
+  epoch 150/160: test top-1 90.94  (best 91.07)  [995s]
+  epoch 159/160: test top-1 90.99  (best 91.18)  [1054s]
+
+  BEST test top-1 = 91.18%  (n=2, 6 blocks, 0.18M params)
+  saved /home/edu/ltep_repo/results/resnet_collapsed/n2_ep160_20261209_052256/resnet_collapsed_training.png
+saved /home/edu/ltep_repo/results/resnet_collapsed/n2_ep160_20261209_052256

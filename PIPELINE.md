@@ -159,6 +159,19 @@ alive-window rather than collapsing to a tiny $H_0$ scale.
 - **Construction 10 (degenerate).** Flag layer $i$ **degenerate** if
   $\tau_i<\rho\,\operatorname{diam}(X_i)$ ($\rho=\texttt{TAU\_FLOOR\_FRAC}$): a
   near-collapsed cloud whose significance test is unreliable.
+- **Construction 10a (noise-level significance, $H_0$).** If the significant count
+  exceeds a quarter of the points, $n^{(0)}_{\mathrm{sig}}>N/4$, the band sits at the
+  nearest-neighbour spacing of a cloud without cluster structure and "significant" does
+  not mean "cluster". Tier 1 is not applied; the layer is read at the coarsest split
+  (largest gap between consecutive merge scales) and flagged **h0_noise_level**.
+- **Construction 10b (coarsest split above the median).** That split is searched only
+  among merge scales at or above their median, so a near-duplicate pair at the bottom of
+  the merge sequence cannot select a scale with $\sim N$ components.
+  Without 10a–10b a single unclustered layer is read at a scale where about half of the
+  points are isolated, and the downward clamp of the layer-wise tower makes every
+  upstream layer close to discrete (counted as inert). Both are on by default;
+  `LTEP_LADDER=original` switches them off (ablation), and `LTEP_NOISE_FRAC`,
+  `LTEP_SPLIT_Q` set the two thresholds (sensitivity sweep, `experiments/sweep_guards.sh`).
 - The **tier** itself is reported per layer per dimension ($\texttt{h0\_tier}$,
   $\texttt{h1\_tier}\in\{1,2,3\}$); Tier 3 sets the **fallback** flag.
 
@@ -348,6 +361,35 @@ $\alpha\,(0.05)$ captures more of them.
 | report | — | `ltep.pipeline.pretty_print`; `ltep.output` (per-run folder + log + params) |
 | visual checks | — | `ltep.plots.{plot_layer_persistence, plot_mlp_persistence, plot_betti0_diagnostic}` |
 | pruning validation | C19 | `experiments.cardio.validate_pruning` |
+| noise-level guards | C10a–C10b | `ltep.pipeline.select_epsilon` (`h0_noise_level` flag); per-block flags: `experiments/flags_resnet.py` |
+| separation ratio | §15 | `experiments/resnet_margin.py`; `transformer_study/baselines.py` (`sep_ratio`) |
+| degree-one certificate $\kappa_i$ | §15 | `experiments/kappa_lib.py`, `kappa_resnet.py`, `kappa_coil.py` |
+
+---
+
+## 15. Two readings added to the tower
+
+**Separation ratio (where a degree-zero reading is informative).** For labelled rows,
+let $d(A,B)$ be the smallest distance between points of different classes at layer $i$
+and $\tilde e$ the median $H_0$ merge scale (median MST edge). The ratio
+$d(A,B)/\tilde e$ says whether the classes are cluster-shaped at that layer: below $1$
+no scale separates the classes without fragmenting them, so the tower is silent about
+them there, even if a linear probe already decodes them (margin growth inside a
+component is invisible to the nerve). It costs one minimum spanning tree per layer.
+
+**Degree-one certificate $\kappa_i$ (which loops the output resolves).** Let $K_i$ be
+the layer-wise complex at layer $i$ and $M_i$ the Mapper-type nerve whose vertices are
+the *clusters*: maximal sets of rows that are connected at layer $i$ and whose outputs
+lie in a common set of diameter $\varepsilon_{out}$ (for a vector-valued output these
+sets are the maximal cliques of the output graph). The comparison map
+$H_1(K_i)\to H_1(M_i)$ is surjective and
+$$\kappa_i=\beta_1(K_i)-\beta_1(M_i)\ \ge 0$$
+is the dimension of its kernel. A class that survives in $M_i$ runs through several
+clusters: the output moves by more than its scale along it (the output *resolves* the
+loop). A class in the kernel becomes trivial once each cluster is contracted to a
+point: a loop among rows the output does not tell apart. The reading is relative to
+the output scale and bounds the certified classes from below. At the last node
+$M\simeq K$, so $\kappa=0$ there by construction.
 
 ---
 

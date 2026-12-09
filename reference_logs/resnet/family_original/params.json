@@ -1,0 +1,23 @@
+{
+  "depths": [
+    20,
+    32,
+    44,
+    56
+  ],
+  "seeds": 5,
+  "prep": "pca",
+  "scaling": true,
+  "subsample_sweep": false,
+  "sweep_per_class": "20,35,50,75",
+  "sweep_depth": 56,
+  "per_class": 20,
+  "layer_stride": 1,
+  "ALPHA": 0.01,
+  "N_BOOT": 100,
+  "USE_BOOTSTRAP": true,
+  "MAX_DIMENSION": 2,
+  "CONV_N_RESAMPLE": 50,
+  "CONV_SUBSAMPLE_FRAC": 0.8,
+  "AGREEMENT_MIN": 0.8
+}

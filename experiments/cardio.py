@@ -204,7 +204,7 @@ def validate_collapse(conv, hidden_widths, X_train, y_train, X_test, y_test,
 
 
 # ============================================================================
-# Matched-depth baselines (reviewer R1.2: comparison vs pruning/representation
+# Matched-depth baselines (comparison vs pruning/representation
 # methods). Remove the SAME number of hidden layers the topological collapse
 # removes (R), but choose WHICH layers by a non-topological rule, retrain
 # identically, and compare. Isolates the value of the topological LOCALISATION,

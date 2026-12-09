@@ -1,0 +1,16 @@
+border fraction (chance for position agreement): 0.51 majority, 0.50 random-pair
+node      eps    tier n_sig noise  beta0(tower) beta0(unclamped)  kNN position / class / image
+embed      4.290  2    105 False     672       2        0.61 / 0.19 / 0.07
+block_1    2.806  2   1195 True      635       2        0.56 / 0.16 / 0.04
+block_2    2.560  2   1226 True      270       2        0.75 / 0.16 / 0.04
+block_3    2.355  1     13 False     162      13        0.77 / 0.17 / 0.04
+block_4    2.797  2      0 False      29       2        0.78 / 0.18 / 0.04
+block_5    1.614  2      0 False      14       2        0.76 / 0.21 / 0.04
+block_6    1.899  2      0 False       7       2        0.72 / 0.23 / 0.05
+block_7    0.780  2      0 False       7       7        0.71 / 0.32 / 0.06
+block_8    1.015  2      0 False       7       5        0.68 / 0.44 / 0.08
+block_9    0.762  2      0 False       7       7        0.67 / 0.66 / 0.13
+block_10   0.751  2      0 False       7       7        0.65 / 0.82 / 0.16
+block_11   1.042  2      0 False       5       5        0.61 / 0.94 / 0.26
+block_12   1.918  2      0 False       4       4        0.59 / 0.98 / 0.50
+components of the last block at its scale (the output cover): 4 sizes [1890, 104, 4, 2]

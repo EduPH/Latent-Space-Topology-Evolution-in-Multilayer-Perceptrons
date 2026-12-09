@@ -1,0 +1,21 @@
+{
+  "hidden_widths": [
+    64,
+    32,
+    16,
+    8,
+    8,
+    8,
+    8,
+    8
+  ],
+  "epochs": 2000,
+  "seed": 1234,
+  "alpha": 0.05,
+  "max_hom_dim": 0,
+  "analysis_points": 300,
+  "iterative": true,
+  "trials": 5,
+  "manual_eps": null,
+  "full": true
+}

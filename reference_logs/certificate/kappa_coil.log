@@ -1,0 +1,84 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796780305.164801   18573 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796780305.678181   18573 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796780307.455354   18573 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+W0000 00:00:1796780310.370701   18573 gpu_device.cc:2365] Cannot dlopen some GPU libraries. Please make sure the missing libraries mentioned above are installed properly if you would like to use GPU. Follow the guide at https://www.tensorflow.org/install/gpu for how to download and setup the required libraries for your platform.
+Skipping registering GPU devices...
+I0000 00:00:1796780310.505177   18712 tf_record_dataset_op.cc:396] The default buffer size is 262144, which is overridden by the user specified `buffer_size` of 8388608
+loaded via tfds: (1440, 64, 64, 3), 20 objects
+  object loop strengths (raw, longest H1):
+     obj   1: 0.4026  <- kept
+     obj  11: 0.3626  <- kept
+     obj  12: 0.3575  <- kept
+     obj   8: 0.3568  <- kept
+     obj   5: 0.2074  <- kept
+     obj   2: 0.2053
+     obj  14: 0.1634
+     obj   9: 0.1441
+     obj   0: 0.1214
+     obj   7: 0.1082
+     obj   6: 0.1057
+     obj  17: 0.0876
+     obj  18: 0.0869
+     obj  10: 0.0597
+     obj  19: 0.0566
+     obj  15: 0.0317
+     obj   3: 0.0178
+     obj  13: 0.0029
+     obj   4: 0.0000
+     obj  16: 0.0000
+  selected 5 objects [1, 5, 8, 11, 12] -> remapped to 0..4
+  d=1 seed 0 obj 0: input_flat:1/1 enc_1:1/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, inf]]
+  d=1 seed 0 obj 1: input_flat:2/1 enc_1:2/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, 2.0], [0.0, inf]]
+  d=1 seed 0 obj 2: input_flat:3/2 enc_1:3/3 bottleneck:3/3   (beta1(K)/beta1(M));  H1 bars [[0.0, 1.0], [0.0, inf], [0.0, inf], [1.0, inf]]
+  d=1 seed 0 obj 3: input_flat:1/1 enc_1:1/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, inf]]
+  d=1 seed 0 obj 4: input_flat:5/3 enc_1:5/3 bottleneck:2/2   (beta1(K)/beta1(M));  H1 bars [[0.0, 2.0], [0.0, 2.0], [0.0, 2.0], [0.0, inf], [0.0, inf]]
+  d=1 seed 1 obj 0: input_flat:2/1 enc_1:2/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, 2.0], [0.0, inf]]
+  d=1 seed 1 obj 1: input_flat:2/2 enc_1:2/2 bottleneck:2/2   (beta1(K)/beta1(M));  H1 bars [[0.0, inf], [0.0, inf]]
+  d=1 seed 1 obj 2: input_flat:1/1 enc_1:1/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, inf]]
+  d=1 seed 1 obj 3: input_flat:1/1 enc_1:1/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, inf]]
+  d=1 seed 1 obj 4: input_flat:3/3 enc_1:4/3 bottleneck:3/3   (beta1(K)/beta1(M));  H1 bars [[1.0, 2.0], [0.0, inf], [0.0, inf], [0.0, inf]]
+  d=1 seed 2 obj 0: input_flat:2/1 enc_1:1/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, 1.0], [0.0, inf]]
+  d=1 seed 2 obj 1: input_flat:2/2 enc_1:2/2 bottleneck:2/2   (beta1(K)/beta1(M));  H1 bars [[0.0, inf], [0.0, inf]]
+  d=1 seed 2 obj 2: input_flat:2/1 enc_1:3/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, 2.0], [1.0, 2.0], [0.0, inf]]
+  d=1 seed 2 obj 3: input_flat:1/1 enc_1:1/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, inf]]
+  d=1 seed 2 obj 4: input_flat:2/2 enc_1:4/4 bottleneck:4/4   (beta1(K)/beta1(M));  H1 bars [[0.0, inf], [0.0, inf], [1.0, inf], [1.0, inf]]
+  d=1 seed 3 obj 0: input_flat:1/1 enc_1:1/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, inf]]
+  d=1 seed 3 obj 1: input_flat:3/0 enc_1:3/0 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, 2.0], [0.0, 2.0], [0.0, 2.0], [2.0, inf]]
+  d=1 seed 3 obj 2: input_flat:1/1 enc_1:2/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[1.0, 2.0], [0.0, inf]]
+  d=1 seed 3 obj 3: input_flat:1/1 enc_1:1/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, inf]]
+  d=1 seed 3 obj 4: input_flat:2/2 enc_1:2/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, 2.0], [0.0, inf]]
+  d=1 seed 4 obj 0: input_flat:1/1 enc_1:1/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, inf]]
+  d=1 seed 4 obj 1: input_flat:2/2 enc_1:2/2 bottleneck:2/2   (beta1(K)/beta1(M));  H1 bars [[0.0, inf], [0.0, inf]]
+  d=1 seed 4 obj 2: input_flat:1/1 enc_1:1/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, inf]]
+  d=1 seed 4 obj 3: input_flat:1/1 enc_1:1/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, inf]]
+  d=1 seed 4 obj 4: input_flat:4/4 enc_1:4/4 bottleneck:4/4   (beta1(K)/beta1(M));  H1 bars [[0.0, inf], [0.0, inf], [0.0, inf], [0.0, inf]]
+  d=5 seed 0 obj 0: input_flat:1/1 enc_1:1/1 enc_2:1/1 enc_3:1/1 enc_4:1/1 enc_5:2/2 bottleneck:2/2   (beta1(K)/beta1(M));  H1 bars [[0.0, inf], [5.0, inf]]
+  d=5 seed 0 obj 1: input_flat:4/4 enc_1:4/4 enc_2:4/4 enc_3:4/4 enc_4:4/4 enc_5:4/4 bottleneck:4/4   (beta1(K)/beta1(M));  H1 bars [[0.0, inf], [0.0, inf], [0.0, inf], [0.0, inf]]
+  d=5 seed 0 obj 2: input_flat:2/2 enc_1:3/3 enc_2:3/3 enc_3:3/3 enc_4:3/3 enc_5:3/3 bottleneck:3/3   (beta1(K)/beta1(M));  H1 bars [[0.0, inf], [0.0, inf], [1.0, inf]]
+  d=5 seed 0 obj 3: input_flat:1/1 enc_1:1/1 enc_2:1/1 enc_3:1/1 enc_4:1/1 enc_5:2/2 bottleneck:2/2   (beta1(K)/beta1(M));  H1 bars [[5.0, inf], [0.0, inf]]
+  d=5 seed 0 obj 4: input_flat:2/2 enc_1:2/2 enc_2:2/1 enc_3:2/1 enc_4:2/1 enc_5:2/2 bottleneck:2/2   (beta1(K)/beta1(M));  H1 bars [[0.0, 5.0], [0.0, inf], [5.0, inf]]
+  d=5 seed 1 obj 0: input_flat:2/2 enc_1:2/2 enc_2:2/2 enc_3:2/2 enc_4:2/2 enc_5:2/2 bottleneck:2/2   (beta1(K)/beta1(M));  H1 bars [[0.0, inf], [0.0, inf]]
+  d=5 seed 1 obj 1: input_flat:3/0 enc_1:3/0 enc_2:2/0 enc_3:2/0 enc_4:2/0 enc_5:2/0 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, 2.0], [0.0, 2.0], [2.0, 6.0], [0.0, 6.0], [6.0, inf]]
+  d=5 seed 1 obj 2: input_flat:1/1 enc_1:3/3 enc_2:3/3 enc_3:3/3 enc_4:3/3 enc_5:3/3 bottleneck:3/3   (beta1(K)/beta1(M));  H1 bars [[1.0, inf], [0.0, inf], [1.0, inf]]
+  d=5 seed 1 obj 3: input_flat:1/1 enc_1:1/1 enc_2:1/1 enc_3:1/1 enc_4:1/1 enc_5:1/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, inf]]
+  d=5 seed 1 obj 4: input_flat:5/3 enc_1:4/2 enc_2:4/2 enc_3:4/2 enc_4:4/2 enc_5:3/2 bottleneck:2/2   (beta1(K)/beta1(M));  H1 bars [[0.0, 1.0], [0.0, 5.0], [0.0, 6.0], [0.0, inf], [0.0, inf]]
+  d=5 seed 2 obj 0: input_flat:2/1 enc_1:2/1 enc_2:1/1 enc_3:1/1 enc_4:1/1 enc_5:1/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, 2.0], [0.0, inf]]
+  d=5 seed 2 obj 1: input_flat:2/0 enc_1:2/0 enc_2:2/0 enc_3:1/0 enc_4:1/0 enc_5:1/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, 3.0], [0.0, 5.0], [5.0, inf]]
+  d=5 seed 2 obj 2: input_flat:1/1 enc_1:1/1 enc_2:2/2 enc_3:3/3 enc_4:3/3 enc_5:3/3 bottleneck:3/3   (beta1(K)/beta1(M));  H1 bars [[3.0, inf], [0.0, inf], [2.0, inf]]
+  d=5 seed 2 obj 3: input_flat:1/1 enc_1:1/1 enc_2:1/1 enc_3:1/1 enc_4:1/1 enc_5:1/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, inf]]
+  d=5 seed 2 obj 4: input_flat:4/3 enc_1:5/3 enc_2:5/3 enc_3:5/3 enc_4:5/3 enc_5:5/2 bottleneck:2/2   (beta1(K)/beta1(M));  H1 bars [[1.0, 6.0], [0.0, 6.0], [0.0, 6.0], [0.0, inf], [0.0, inf]]
+  d=5 seed 3 obj 0: input_flat:1/1 enc_1:1/1 enc_2:1/1 enc_3:1/1 enc_4:1/1 enc_5:1/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, inf]]
+  d=5 seed 3 obj 1: input_flat:2/0 enc_1:2/0 enc_2:2/0 enc_3:2/0 enc_4:2/0 enc_5:2/0 bottleneck:2/2   (beta1(K)/beta1(M));  H1 bars [[0.0, 6.0], [0.0, 6.0], [6.0, inf], [6.0, inf]]
+  d=5 seed 3 obj 2: input_flat:2/2 enc_1:2/2 enc_2:2/2 enc_3:2/2 enc_4:2/2 enc_5:3/3 bottleneck:3/3   (beta1(K)/beta1(M));  H1 bars [[0.0, inf], [5.0, inf], [0.0, inf]]
+  d=5 seed 3 obj 3: input_flat:1/1 enc_1:1/1 enc_2:1/1 enc_3:1/1 enc_4:1/1 enc_5:1/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, inf]]
+  d=5 seed 3 obj 4: input_flat:4/2 enc_1:4/2 enc_2:4/2 enc_3:4/2 enc_4:3/2 enc_5:2/2 bottleneck:2/2   (beta1(K)/beta1(M));  H1 bars [[0.0, 4.0], [0.0, 5.0], [0.0, inf], [0.0, inf]]
+  d=5 seed 4 obj 0: input_flat:1/1 enc_1:1/1 enc_2:1/1 enc_3:1/1 enc_4:1/1 enc_5:1/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, inf]]
+  d=5 seed 4 obj 1: input_flat:4/0 enc_1:4/0 enc_2:4/0 enc_3:1/1 enc_4:1/1 enc_5:2/2 bottleneck:2/2   (beta1(K)/beta1(M));  H1 bars [[0.0, 3.0], [0.0, 3.0], [0.0, 3.0], [0.0, 3.0], [5.0, inf], [3.0, inf]]
+  d=5 seed 4 obj 2: input_flat:1/1 enc_1:3/3 enc_2:3/3 enc_3:3/3 enc_4:3/2 enc_5:3/2 bottleneck:2/2   (beta1(K)/beta1(M));  H1 bars [[1.0, 6.0], [0.0, inf], [1.0, inf]]
+  d=5 seed 4 obj 3: input_flat:1/1 enc_1:1/1 enc_2:1/1 enc_3:1/1 enc_4:1/1 enc_5:1/1 bottleneck:1/1   (beta1(K)/beta1(M));  H1 bars [[0.0, inf]]
+  d=5 seed 4 obj 4: input_flat:3/2 enc_1:5/2 enc_2:5/2 enc_3:6/2 enc_4:6/2 enc_5:6/2 bottleneck:2/2   (beta1(K)/beta1(M));  H1 bars [[1.0, 6.0], [3.0, 6.0], [1.0, 6.0], [0.0, 6.0], [0.0, 6.0], [0.0, inf], [6.0, inf]]
+SUMMARY COIL d=1: cells 75 | loop in the nerve (beta1(M)>=1): 73 | kappa=0: 60 | beta0(K)=beta0(M): 75 | runs with the loop in the nerve at every layer: 24/25
+SUMMARY COIL d=5: cells 175 | loop in the nerve (beta1(M)>=1): 155 | kappa=0: 125 | beta0(K)=beta0(M): 175 | runs with the loop in the nerve at every layer: 21/25

@@ -114,7 +114,23 @@ CONV_N_RESAMPLE = 50    # row-resamples for layer-axis significance + d* stabili
 CONV_SUBSAMPLE_FRAC = 0.8   # m-out-of-n subsample fraction
 AGREEMENT_MIN = 0.8     # stability gate: assert pruning only if d* agreement >= this
 TAU_FLOOR_FRAC = 1e-2   # tau below this fraction of the cloud diameter => degenerate
-                        # layer (significance unreliable); flagged, not silently used
+
+# ---- H0 ladder guards -------------------------------------------------------------------
+# In a representation WITHOUT cluster structure the bootstrap band sits at the
+# nearest-neighbour spacing, so about half of the merge scales clear tau ("significant" does
+# not mean "cluster") and tier 1 would select a scale with ~N/2 components; the downward
+# clamp then propagates that discreteness to every upstream layer (read as "inert").
+#   guard 1: n_sig > H0_NOISE_FRAC * N  => noise-level significance: no tier 1, the layer is
+#            read at the coarsest split and flagged (h0_noise_level).
+#   guard 2: the coarsest split is searched among merge scales >= the H0_SPLIT_Q quantile
+#            (default: the median), so a near-duplicate pair cannot be selected.
+# Environment: LTEP_LADDER=original switches both guards off (ablation);
+#              LTEP_NOISE_FRAC and LTEP_SPLIT_Q set the two thresholds (sensitivity sweep).
+import os as _os
+_GUARDED = _os.environ.get("LTEP_LADDER", "guarded").lower() != "original"
+H0_NOISE_FRAC = float(_os.environ.get("LTEP_NOISE_FRAC", "0.25"))
+H0_SPLIT_Q = float(_os.environ.get("LTEP_SPLIT_Q", "0.5"))     # 0 = guard 2 off
+H0_SPLIT_UPPER_HALF = H0_SPLIT_Q > 0
 
 PARAMS = dict(ALPHA=ALPHA, N_BOOT=N_BOOT, USE_BOOTSTRAP=USE_BOOTSTRAP,
               MAX_DIMENSION=MAX_DIMENSION, CONV_N_RESAMPLE=CONV_N_RESAMPLE,
@@ -197,6 +213,10 @@ def _h0_separability_epsilon(X):
         return None
     if edges.size == 1:
         return float(edges[0]) * 0.5       # single merge: read just below it (2 comps)
+    if _GUARDED and H0_SPLIT_UPPER_HALF and edges.size >= 4:
+        # guard 2: a near-duplicate pair at the bottom must not win (it yields ~N components,
+        # which the clamp then propagates upstream); the COARSEST split lives above the quantile.
+        edges = edges[edges >= np.quantile(edges, H0_SPLIT_Q)]
     gaps = np.diff(edges)
     k = int(np.argmax(gaps))               # largest gap sits between edges[k], edges[k+1]
     return float(0.5 * (edges[k] + edges[k + 1]))
@@ -315,7 +335,8 @@ def select_epsilon(latents, use_bootstrap=USE_BOOTSTRAP, n_boot=None, alpha=None
         eps0, tau0, tier0 = r0["epsilon"], float(r0["tau"]), r0["tier"]
         n_sig0 = int(r0["n_significant"])
         capped0 = sep0 = False
-        if n_sig0 > 0 and eps0 is not None:     # tier 1: significant components, clean plateau
+        noise0 = bool(_GUARDED and n_sig0 > H0_NOISE_FRAC * len(X))   # guard 1 (flagged)
+        if n_sig0 > 0 and eps0 is not None and not noise0:   # tier 1: significant components, clean plateau
             eps0_used, capped0 = _guard_h0_epsilon(X, eps0, tau0)
         else:                                   # no significant scale -> coarsest genuine split
             eps_sep = _h0_separability_epsilon(X)
@@ -354,7 +375,8 @@ def select_epsilon(latents, use_bootstrap=USE_BOOTSTRAP, n_boot=None, alpha=None
             h0_tier=tier0, h1_tier=tier1,
             h1_significant=(tier1 == 1),
             h0_fallback=(tier0 == 3), h1_fallback=(tier1 == 3),
-            capped=capped0, h0_separability=sep0, degenerate=degenerate))
+            capped=capped0, h0_separability=sep0, degenerate=degenerate,
+            h0_noise_level=noise0))
     return dict(epsilons_H0=eps_H0_seq, epsilons_H1=eps_H1_seq,
                 epsilons=eps_H1_seq,          # deprecated alias (prefer the explicit keys)
                 per_layer=per_layer)

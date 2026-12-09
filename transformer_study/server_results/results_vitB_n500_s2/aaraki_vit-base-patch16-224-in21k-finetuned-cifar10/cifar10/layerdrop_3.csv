@@ -1,0 +1,74 @@
+rule,k,acc,ppl,nodes
+none,0,0.99,,[]
+topology,1,0.452,,['mlp_1']
+cka,1,0.958,,['mlp_10']
+angular,1,0.984,,['mlp_3']
+angular_block,1,0.984,,['mlp_3']
+random_0,1,0.966,,['attn_4']
+random_1,1,0.968,,['attn_3']
+random_2,1,0.986,,['attn_12']
+random_3,1,0.968,,['attn_3']
+random_4,1,0.988,,['mlp_8']
+topology,1,0.452,,['mlp_1']
+cka,2,0.942,,"['mlp_10', 'mlp_3']"
+angular,2,0.88,,"['mlp_3', 'mlp_2']"
+angular_block,2,0.846,,"['attn_2', 'mlp_2']"
+random_0,2,0.952,,"['mlp_10', 'mlp_5']"
+random_1,2,0.284,,"['mlp_1', 'attn_8']"
+random_2,2,0.966,,"['attn_4', 'attn_10']"
+random_3,2,0.992,,"['mlp_11', 'mlp_4']"
+random_4,2,0.88,,"['attn_6', 'attn_2']"
+topology,1,0.452,,['mlp_1']
+cka,4,0.912,,"['mlp_10', 'mlp_3', 'mlp_12', 'mlp_11']"
+angular,4,0.706,,"['mlp_3', 'mlp_2', 'attn_8', 'attn_9']"
+angular_block,4,0.19,,"['attn_2', 'mlp_2', 'attn_3', 'mlp_3']"
+random_0,4,0.882,,"['mlp_10', 'mlp_6', 'attn_7', 'mlp_2']"
+random_1,4,0.108,,"['mlp_1', 'attn_1', 'mlp_10', 'mlp_12']"
+random_2,4,0.938,,"['mlp_12', 'attn_3', 'mlp_11', 'mlp_6']"
+random_3,4,0.1,,"['mlp_11', 'mlp_1', 'attn_4', 'attn_1']"
+random_4,4,0.764,,"['attn_9', 'attn_8', 'attn_4', 'attn_2']"
+topology,1,0.452,,['mlp_1']
+cka,6,0.616,,"['mlp_10', 'mlp_3', 'mlp_12', 'mlp_11', 'mlp_2', 'attn_8']"
+angular,6,0.378,,"['mlp_3', 'mlp_2', 'attn_8', 'attn_9', 'mlp_10', 'mlp_4']"
+angular_block,6,0.172,,"['attn_2', 'mlp_2', 'attn_3', 'mlp_3', 'attn_4', 'mlp_4']"
+random_0,6,0.082,,"['attn_1', 'attn_12', 'mlp_6', 'mlp_1', 'attn_6', 'mlp_7']"
+random_1,6,0.11,,"['mlp_1', 'mlp_10', 'attn_3', 'attn_8', 'mlp_7', 'mlp_8']"
+random_2,6,0.078,,"['mlp_10', 'attn_3', 'mlp_7', 'attn_7', 'attn_1', 'mlp_1']"
+random_3,6,0.788,,"['attn_4', 'mlp_9', 'mlp_6', 'mlp_3', 'mlp_4', 'mlp_12']"
+random_4,6,0.342,,"['attn_6', 'mlp_3', 'mlp_4', 'attn_9', 'attn_1', 'attn_4']"
+topology,1,0.452,,['mlp_1']
+cka,8,0.082,,"['mlp_10', 'mlp_3', 'mlp_12', 'mlp_11', 'mlp_2', 'attn_8', 'mlp_1', 'attn_9']"
+angular,8,0.09,,"['mlp_3', 'mlp_2', 'attn_8', 'attn_9', 'mlp_10', 'mlp_4', 'mlp_1', 'attn_2']"
+angular_block,8,0.114,,"['mlp_1', 'attn_2', 'mlp_2', 'attn_3', 'mlp_3', 'attn_4', 'mlp_4', 'attn_5']"
+random_0,8,0.122,,"['attn_6', 'mlp_5', 'mlp_3', 'mlp_8', 'attn_9', 'mlp_1', 'mlp_7', 'attn_11']"
+random_1,8,0.164,,"['mlp_9', 'attn_6', 'mlp_5', 'attn_5', 'mlp_12', 'attn_8', 'attn_4', 'attn_7']"
+random_2,8,0.086,,"['attn_6', 'attn_8', 'attn_2', 'attn_1', 'mlp_1', 'mlp_8', 'mlp_9', 'mlp_11']"
+random_3,8,0.14,,"['attn_10', 'attn_11', 'attn_5', 'attn_12', 'mlp_2', 'attn_8', 'mlp_12', 'mlp_8']"
+random_4,8,0.166,,"['attn_10', 'attn_6', 'attn_4', 'attn_11', 'attn_1', 'attn_12', 'attn_5', 'mlp_3']"
+topology,1,0.452,,['mlp_1']
+cka,12,0.092,,"['mlp_10', 'mlp_3', 'mlp_12', 'mlp_11', 'mlp_2', 'attn_8', 'mlp_1', 'attn_9', 'mlp_9', 'mlp_8', 'mlp_4', 'attn_7']"
+angular,12,0.092,,"['mlp_3', 'mlp_2', 'attn_8', 'attn_9', 'mlp_10', 'mlp_4', 'mlp_1', 'attn_2', 'attn_7', 'attn_10', 'mlp_9', 'attn_3']"
+angular_block,12,0.102,,"['attn_4', 'mlp_4', 'attn_5', 'mlp_5', 'attn_6', 'mlp_6', 'attn_7', 'mlp_7', 'attn_8', 'mlp_8', 'attn_9', 'mlp_9']"
+random_0,12,0.208,,"['attn_8', 'attn_12', 'attn_2', 'mlp_3', 'mlp_5', 'attn_5', 'mlp_4', 'mlp_6', 'mlp_7', 'attn_6', 'attn_10', 'attn_7']"
+random_1,12,0.112,,"['attn_2', 'attn_9', 'mlp_3', 'mlp_4', 'attn_3', 'mlp_1', 'mlp_12', 'mlp_11', 'attn_10', 'mlp_10', 'attn_4', 'mlp_6']"
+random_2,12,0.138,,"['mlp_5', 'attn_4', 'attn_7', 'attn_1', 'attn_6', 'mlp_4', 'mlp_9', 'attn_5', 'mlp_3', 'attn_12', 'mlp_11', 'attn_10']"
+random_3,12,0.132,,"['attn_1', 'mlp_4', 'mlp_5', 'attn_3', 'mlp_8', 'mlp_1', 'mlp_6', 'mlp_2', 'mlp_11', 'attn_5', 'mlp_10', 'attn_7']"
+random_4,12,0.15,,"['mlp_5', 'mlp_7', 'attn_1', 'attn_10', 'attn_3', 'mlp_3', 'mlp_4', 'mlp_9', 'mlp_10', 'attn_6', 'attn_8', 'attn_4']"
+topology,1,0.452,,['mlp_1']
+cka,16,0.088,,"['mlp_10', 'mlp_3', 'mlp_12', 'mlp_11', 'mlp_2', 'attn_8', 'mlp_1', 'attn_9', 'mlp_9', 'mlp_8', 'mlp_4', 'attn_7', 'mlp_7', 'attn_10', 'mlp_6', 'mlp_5']"
+angular,16,0.094,,"['mlp_3', 'mlp_2', 'attn_8', 'attn_9', 'mlp_10', 'mlp_4', 'mlp_1', 'attn_2', 'attn_7', 'attn_10', 'mlp_9', 'attn_3', 'attn_6', 'attn_5', 'mlp_5', 'attn_4']"
+angular_block,16,0.112,,"['attn_3', 'mlp_3', 'attn_4', 'mlp_4', 'attn_5', 'mlp_5', 'attn_6', 'mlp_6', 'attn_7', 'mlp_7', 'attn_8', 'mlp_8', 'attn_9', 'mlp_9', 'attn_10', 'mlp_10']"
+random_0,16,0.094,,"['attn_2', 'attn_7', 'attn_5', 'mlp_1', 'attn_8', 'mlp_10', 'mlp_7', 'mlp_3', 'mlp_6', 'mlp_12', 'attn_4', 'mlp_11', 'mlp_2', 'mlp_8', 'mlp_5', 'attn_1']"
+random_1,16,0.124,,"['mlp_4', 'attn_2', 'mlp_8', 'mlp_2', 'mlp_11', 'attn_9', 'attn_11', 'attn_5', 'attn_10', 'attn_3', 'attn_8', 'attn_1', 'mlp_12', 'mlp_5', 'mlp_9', 'mlp_10']"
+random_2,16,0.108,,"['attn_12', 'mlp_12', 'attn_1', 'mlp_6', 'attn_4', 'mlp_1', 'attn_5', 'attn_10', 'mlp_7', 'attn_6', 'mlp_8', 'mlp_4', 'mlp_9', 'attn_3', 'mlp_10', 'attn_9']"
+random_3,16,0.12,,"['mlp_8', 'attn_6', 'mlp_7', 'mlp_9', 'mlp_1', 'attn_10', 'attn_8', 'attn_4', 'mlp_5', 'mlp_6', 'attn_9', 'mlp_12', 'attn_5', 'attn_2', 'mlp_11', 'mlp_10']"
+random_4,16,0.11,,"['attn_1', 'mlp_1', 'mlp_5', 'mlp_3', 'mlp_12', 'attn_8', 'mlp_10', 'attn_4', 'attn_3', 'attn_2', 'mlp_4', 'mlp_7', 'attn_11', 'attn_5', 'attn_12', 'attn_9']"
+topology,1,0.452,,['mlp_1']
+cka,24,0.112,,"['mlp_10', 'mlp_3', 'mlp_12', 'mlp_11', 'mlp_2', 'attn_8', 'mlp_1', 'attn_9', 'mlp_9', 'mlp_8', 'mlp_4', 'attn_7', 'mlp_7', 'attn_10', 'mlp_6', 'mlp_5', 'attn_5', 'attn_12', 'attn_6', 'attn_4', 'attn_2', 'attn_3', 'attn_11', 'attn_1']"
+angular,24,0.112,,"['mlp_3', 'mlp_2', 'attn_8', 'attn_9', 'mlp_10', 'mlp_4', 'mlp_1', 'attn_2', 'attn_7', 'attn_10', 'mlp_9', 'attn_3', 'attn_6', 'attn_5', 'mlp_5', 'attn_4', 'mlp_8', 'mlp_7', 'mlp_6', 'mlp_11', 'mlp_12', 'attn_11', 'attn_12', 'attn_1']"
+angular_block,24,0.112,,"['attn_1', 'mlp_1', 'attn_2', 'mlp_2', 'attn_3', 'mlp_3', 'attn_4', 'mlp_4', 'attn_5', 'mlp_5', 'attn_6', 'mlp_6', 'attn_7', 'mlp_7', 'attn_8', 'mlp_8', 'attn_9', 'mlp_9', 'attn_10', 'mlp_10', 'attn_11', 'mlp_11', 'attn_12', 'mlp_12']"
+random_0,24,0.112,,"['attn_11', 'attn_9', 'attn_1', 'mlp_11', 'attn_3', 'mlp_9', 'attn_7', 'mlp_5', 'mlp_4', 'attn_5', 'attn_8', 'mlp_2', 'attn_4', 'mlp_7', 'attn_6', 'mlp_8', 'attn_10', 'mlp_3', 'mlp_6', 'attn_2', 'mlp_12', 'attn_12', 'mlp_10', 'mlp_1']"
+random_1,24,0.112,,"['attn_2', 'mlp_11', 'mlp_7', 'attn_3', 'attn_11', 'attn_8', 'attn_4', 'attn_9', 'mlp_3', 'mlp_8', 'mlp_1', 'mlp_6', 'attn_12', 'mlp_5', 'attn_6', 'mlp_2', 'attn_1', 'mlp_12', 'mlp_9', 'attn_10', 'attn_7', 'attn_5', 'mlp_4', 'mlp_10']"
+random_2,24,0.112,,"['mlp_3', 'attn_10', 'attn_7', 'attn_1', 'mlp_5', 'attn_5', 'attn_11', 'attn_12', 'mlp_1', 'attn_3', 'mlp_10', 'attn_2', 'mlp_12', 'attn_6', 'attn_8', 'mlp_11', 'mlp_6', 'attn_9', 'mlp_2', 'mlp_4', 'mlp_7', 'mlp_8', 'attn_4', 'mlp_9']"
+random_3,24,0.112,,"['attn_1', 'attn_2', 'mlp_5', 'mlp_8', 'mlp_6', 'mlp_7', 'mlp_12', 'attn_6', 'attn_9', 'mlp_11', 'attn_7', 'attn_4', 'attn_5', 'attn_8', 'attn_11', 'attn_3', 'mlp_2', 'mlp_1', 'mlp_10', 'mlp_3', 'attn_10', 'mlp_4', 'mlp_9', 'attn_12']"
+random_4,24,0.112,,"['mlp_6', 'mlp_1', 'mlp_11', 'mlp_7', 'mlp_8', 'mlp_9', 'attn_1', 'attn_3', 'attn_8', 'attn_5', 'attn_10', 'attn_12', 'mlp_2', 'attn_9', 'mlp_5', 'attn_6', 'attn_11', 'attn_4', 'mlp_3', 'mlp_12', 'mlp_10', 'attn_2', 'mlp_4', 'attn_7']"

@@ -1,0 +1,29 @@
+ladder: guarded
+Using cache found in /home/edu/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+  ResNet-20 seed 0: beta0 start 119, H1 bars in K 38 (longest 6 blocks), sum beta1(K) 74, sum beta1(M) 22, layers with beta1(M)=0: 6/10, beta0 equal: 10/10  [23s]
+  ResNet-20 seed 1: beta0 start 160, H1 bars in K 18 (longest 2 blocks), sum beta1(K) 30, sum beta1(M) 8, layers with beta1(M)=0: 7/10, beta0 equal: 10/10  [40s]
+  ResNet-20 seed 2: beta0 start 83, H1 bars in K 33 (longest 6 blocks), sum beta1(K) 57, sum beta1(M) 15, layers with beta1(M)=0: 6/10, beta0 equal: 10/10  [60s]
+  ResNet-20 seed 3: beta0 start 192, H1 bars in K 6 (longest 4 blocks), sum beta1(K) 14, sum beta1(M) 7, layers with beta1(M)=0: 6/10, beta0 equal: 10/10  [39s]
+  ResNet-20 seed 4: beta0 start 144, H1 bars in K 27 (longest 4 blocks), sum beta1(K) 45, sum beta1(M) 11, layers with beta1(M)=0: 6/10, beta0 equal: 10/10  [60s]
+SUMMARY ResNet-20: layers 10 | H1 bars in K 24.4+-11.4 (longest 4.4 blocks) | sum beta1(K) 44.0+-20.8 | sum beta1(M) 12.6+-5.5 (before the last two nodes: 4.6) | layers with beta1(M)=0: 6.2/10 | beta0(K)=beta0(M): 50/50
+Using cache found in /home/edu/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+  ResNet-32 seed 0: beta0 start 156, H1 bars in K 22 (longest 5 blocks), sum beta1(K) 40, sum beta1(M) 0, layers with beta1(M)=0: 16/16, beta0 equal: 16/16  [76s]
+  ResNet-32 seed 1: beta0 start 144, H1 bars in K 16 (longest 7 blocks), sum beta1(K) 32, sum beta1(M) 9, layers with beta1(M)=0: 13/16, beta0 equal: 16/16  [74s]
+  ResNet-32 seed 2: beta0 start 131, H1 bars in K 19 (longest 8 blocks), sum beta1(K) 46, sum beta1(M) 0, layers with beta1(M)=0: 16/16, beta0 equal: 16/16  [86s]
+  ResNet-32 seed 3: beta0 start 182, H1 bars in K 32 (longest 8 blocks), sum beta1(K) 71, sum beta1(M) 3, layers with beta1(M)=0: 15/16, beta0 equal: 16/16  [86s]
+  ResNet-32 seed 4: beta0 start 147, H1 bars in K 25 (longest 6 blocks), sum beta1(K) 48, sum beta1(M) 6, layers with beta1(M)=0: 13/16, beta0 equal: 16/16  [73s]
+SUMMARY ResNet-32: layers 16 | H1 bars in K 22.8+-5.5 (longest 6.8 blocks) | sum beta1(K) 47.4+-13.0 | sum beta1(M) 3.6+-3.5 (before the last two nodes: 0.8) | layers with beta1(M)=0: 14.6/16 | beta0(K)=beta0(M): 80/80
+Using cache found in /home/edu/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+  ResNet-44 seed 0: beta0 start 187, H1 bars in K 11 (longest 12 blocks), sum beta1(K) 35, sum beta1(M) 2, layers with beta1(M)=0: 21/22, beta0 equal: 22/22  [101s]
+  ResNet-44 seed 1: beta0 start 146, H1 bars in K 35 (longest 11 blocks), sum beta1(K) 130, sum beta1(M) 8, layers with beta1(M)=0: 17/22, beta0 equal: 22/22  [98s]
+  ResNet-44 seed 2: beta0 start 169, H1 bars in K 20 (longest 7 blocks), sum beta1(K) 49, sum beta1(M) 0, layers with beta1(M)=0: 22/22, beta0 equal: 22/22  [100s]
+  ResNet-44 seed 3: beta0 start 168, H1 bars in K 22 (longest 11 blocks), sum beta1(K) 64, sum beta1(M) 2, layers with beta1(M)=0: 20/22, beta0 equal: 22/22  [109s]
+  ResNet-44 seed 4: beta0 start 162, H1 bars in K 18 (longest 6 blocks), sum beta1(K) 43, sum beta1(M) 0, layers with beta1(M)=0: 22/22, beta0 equal: 22/22  [108s]
+SUMMARY ResNet-44: layers 22 | H1 bars in K 21.2+-7.8 (longest 9.4 blocks) | sum beta1(K) 64.2+-34.2 | sum beta1(M) 2.4+-2.9 (before the last two nodes: 1.0) | layers with beta1(M)=0: 20.4/22 | beta0(K)=beta0(M): 110/110
+Using cache found in /home/edu/.cache/torch/hub/chenyaofo_pytorch-cifar-models_master
+  ResNet-56 seed 0: beta0 start 178, H1 bars in K 25 (longest 15 blocks), sum beta1(K) 76, sum beta1(M) 1, layers with beta1(M)=0: 27/28, beta0 equal: 28/28  [57s]
+  ResNet-56 seed 1: beta0 start 162, H1 bars in K 28 (longest 15 blocks), sum beta1(K) 81, sum beta1(M) 14, layers with beta1(M)=0: 22/28, beta0 equal: 28/28  [56s]
+  ResNet-56 seed 2: beta0 start 187, H1 bars in K 30 (longest 12 blocks), sum beta1(K) 105, sum beta1(M) 0, layers with beta1(M)=0: 28/28, beta0 equal: 28/28  [57s]
+  ResNet-56 seed 3: beta0 start 173, H1 bars in K 30 (longest 18 blocks), sum beta1(K) 123, sum beta1(M) 4, layers with beta1(M)=0: 24/28, beta0 equal: 28/28  [57s]
+  ResNet-56 seed 4: beta0 start 146, H1 bars in K 20 (longest 22 blocks), sum beta1(K) 64, sum beta1(M) 2, layers with beta1(M)=0: 27/28, beta0 equal: 28/28  [56s]
+SUMMARY ResNet-56: layers 28 | H1 bars in K 26.6+-3.8 (longest 16.4 blocks) | sum beta1(K) 89.8+-21.3 | sum beta1(M) 4.2+-5.1 (before the last two nodes: 2.0) | layers with beta1(M)=0: 25.6/28 | beta0(K)=beta0(M): 140/140

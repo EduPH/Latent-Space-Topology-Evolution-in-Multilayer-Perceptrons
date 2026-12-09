@@ -1,43 +1,31 @@
 #!/usr/bin/env python
 # coding: utf-8
 """
-Experiment_coil100_tasks.py
-===========================
+experiments/coil100.py
+======================
 
-COIL-100 as the H1 POSITIVE CONTROL, and as a test of *what* the convergence depth
-measures. Each object is photographed at 72 angles over 360 deg, so each object's
-views trace a closed rotation loop -- a genuine H1 generator known by construction.
-The loops are WITHIN-class (one circle per object), not between classes.
+COIL-100 as the degree-one experiment of the paper: a feature known by construction that
+the network must preserve. Each object is photographed at 72 angles over 360 degrees, so
+the views of one object trace a closed rotation loop, a genuine H1 generator. The loops
+are within-object (one circle per object).
 
-We compare how three TASKS treat that known loop, which is the scientific point:
+A dense AUTOENCODER is trained to reconstruct the images. Its bottleneck must retain
+every angle, so the loop should be PRESERVED through the encoder (carrier H1, never
+resolved). The runner tracks the loop per object across the encoder and, in
+--collapse-ae mode, retrains shallower encoders and reports the smallest depth that
+keeps both the reconstruction and the per-object loops.
 
-  (AE)  AUTOENCODER (reconstruct the image): the bottleneck MUST retain every angle
-        to reconstruct, so the loop should be PRESERVED through the encoder
-        (carrier H1, loop never resolved in the encoder).
-  (CLF) CLASSIFIER (object identity): object recognition is rotation-INVARIANT, so
-        all 72 views of an object must collapse to one logit -- but only AT THE END.
-        Hypothesis (to TEST, not assume): because the loops are within-class and the
-        classes are not entangled, the network keeps each loop intact through the
-        head and collapses it only near the output.
-  (REG) ANGLE REGRESSION (predict the rotation angle; optional): the angle is the
-        task, and a scalar (cut) target forces the network to linearise the circle,
-        so the loop should be RESOLVED EARLY. This is the contrast that shows d*
-        tracks TASK-RELEVANT topology.
+Preprocessing: raw pixels (mild downsample), diameter-normalised per layer, not PCA: the
+signal is an intrinsically curved 1-manifold, and PCA keeps off-circle linear directions
+that smear the circle (shown in the input verification).
 
-Preprocessing: RAW (mild downsample), diameter-normalised per layer -- NOT PCA. For
-COIL the signal is an intrinsically curved 1-manifold; PCA keeps off-circle linear
-directions and smears the S^1 (we show this in the input verification). This is the
-opposite preprocessing choice from CIFAR, and that data-dependence is itself reported.
+    # depth-3 encoder: loop strength per layer, loop present / preserved per object
+    python -m experiments.coil100 --select-by-loop --objects 5 --enc-depth 3 \
+        --bottleneck 32 --ae-width 256 --angles 24 --epochs 500
 
-Pipeline of record: pipeline.py (same carrier / d* machinery as CIFAR/ResNet) for the
-framework numbers; the diameter-normalised longest-H1-bar from Experiment_coil100.py
-for the loop-strength tracking curve.
-
-    python Experiment_coil100_tasks.py                 # AE + classifier
-    python Experiment_coil100_tasks.py --tasks ae clf reg
-    python Experiment_coil100_tasks.py --objects 5 --epochs 80
-
-Reuses Experiment_coil100.py (loader, classifier, topology helpers) and pipeline.py.
+    # encoder-depth collapse (5 -> 1) with reconstruction-only and CKA baselines, 5 seeds
+    python -m experiments.coil100 --collapse-ae --baselines --select-by-loop --objects 5 \
+        --enc-depth 5 --bottleneck 32 --ae-width 256 --angles 24 --epochs 200 --seeds 5
 """
 
 import os
@@ -52,8 +40,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # PARAMETERS FOR THIS DATASET (COIL-100) -- edit here, nowhere else
 # ============================================================================
 PARAMS = dict(
-    tasks=["ae"],          # COIL is the AE / preserved-feature experiment; classification
-                           # is trivial here and is carried by the ResNet experiment.
+    tasks=["ae"],          # COIL is the autoencoder / preserved-feature experiment
     n_objects=5,           # small set of classes; pooled clouds stay tractable
     epochs=500,
     enc_depth=3,
@@ -529,7 +516,7 @@ def _linear_cka(A, B):
 
 def ae_collapse_baselines(X, obj, agg, enc_depths, bottleneck_dim, ae_width, epochs,
                           recon_tol=2.0, loop_frac=0.5, seed=0, cka_thr=0.9, outdir="."):
-    """Non-topological baselines for the encoder-depth choice (reviewer R1.2). The AE
+    """Non-topological baselines for the encoder-depth choice. The AE
     encoder is a UNIFORM-width stack, so random-position layer drop is degenerate
     (dropping any single width-{ae_width} layer yields the same architecture); the
     meaningful comparison is between DEPTH-SELECTION CRITERIA:
@@ -801,7 +788,7 @@ def plot_overlay(curves):
 # Driver
 # ----------------------------------------------------------------------------
 
-def main(tasks=("ae", "clf"), n_objects=10, epochs=150, enc_depth=3, dense_depth=4,
+def main(tasks=("ae",), n_objects=10, epochs=150, enc_depth=3, dense_depth=4,
          bottleneck_dim=32, ae_width=256, group_size=1, subsample=1.0, angles=24,
          select_by_loop=False, select_pool=None, collapse_ae=False, collapse_seeds=5,
          use_bootstrap=True, force_retrain=False, outdir=None, baselines=False):
@@ -919,28 +906,22 @@ def main(tasks=("ae", "clf"), n_objects=10, epochs=150, enc_depth=3, dense_depth
         plot_overlay(curves)
 
     print("\n=== READING ===")
-    print("  AE  : loop strength rises into the encoder and holds to the bottleneck")
-    print("        -> loop PRESENT and PRESERVED (signal H1, no simplification).")
-    print("  CLF : the rotation loop is PRESENT at the input and RESOLVED within the")
-    print("        first few layers (barcode: H1 born at input_flat, dies by layers 2-3)")
-    print("        -> the task-irrelevant within-class loop is simplified early, while")
-    print("        the loop-strength curve's big drop at dense_1 marks where it starts.")
-    print("  REG : loop strength drops early -> the circle is linearised (task needs it).")
-    print("  The loop is SIMPLIFIED iff the task requires it -- validated on a loop we")
-    print("  KNOW is present. (Barcode = presence/where-resolved; d* = prune depth.)")
+    print("  The loop is PRESENT when a significant H1 class exists at the input and")
+    print("  PRESERVED when it is not resolved before the bottleneck (see the per-object")
+    print("  counts above); d* is the layer after which the tower no longer changes.")
     print("\nDone. Figures in:", FIGDIR)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tasks", nargs="+", default=PARAMS["tasks"],
-                    choices=["ae", "clf", "reg"])
+    ap.add_argument("--tasks", nargs="+", default=PARAMS["tasks"], choices=["ae"],
+                    help="the autoencoder (preserved-feature) experiment")
     ap.add_argument("--objects", type=int, default=PARAMS["n_objects"])
     ap.add_argument("--epochs", type=int, default=PARAMS["epochs"])
     ap.add_argument("--enc-depth", type=int, default=PARAMS["enc_depth"])
     ap.add_argument("--dense-depth", type=int, default=PARAMS["dense_depth"])
     ap.add_argument("--bottleneck", type=int, default=PARAMS["bottleneck"],
-                    help="AE bottleneck width (room for the 10 cycles)")
+                    help="AE bottleneck width (room for the per-object cycles)")
     ap.add_argument("--ae-width", type=int, default=PARAMS["ae_width"],
                     help="AE encoder/decoder hidden width")
     ap.add_argument("--group-size", type=int, default=PARAMS["group_size"],

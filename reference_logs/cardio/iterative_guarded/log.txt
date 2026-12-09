@@ -1,0 +1,59 @@
+Dataset shape: (2126, 21)  class balance: [1097 1029]
+
+######################################################################
+# ITERATIVE COLLAPSE over 5 seeds (start widths=(64, 32, 16, 8, 8, 8, 8, 8))
+######################################################################
+  -- seed 0 --
+    seed 0 it0: widths=(64, 32, 16, 8, 8, 8, 8, 8) acc=0.8887 R=1 -> collapse to (64, 32, 16, 8, 8, 8, 8)  [460.6s train, 158.1s eps, 6.5s pers]
+    seed 0 it1: widths=(64, 32, 16, 8, 8, 8, 8) acc=0.9232 R=0 -> collapse to (64, 32, 16, 8, 8, 8, 8)  [450.8s train, 141.9s eps, 4.5s pers]
+  -- seed 1 --
+    seed 1 it0: widths=(64, 32, 16, 8, 8, 8, 8, 8) acc=0.9248 R=1 -> collapse to (64, 32, 16, 8, 8, 8, 8)  [461.9s train, 160.5s eps, 4.8s pers]
+    seed 1 it1: widths=(64, 32, 16, 8, 8, 8, 8) acc=0.9232 R=0 -> collapse to (64, 32, 16, 8, 8, 8, 8)  [452.8s train, 145.5s eps, 3.7s pers]
+  -- seed 2 --
+    seed 2 it0: widths=(64, 32, 16, 8, 8, 8, 8, 8) acc=0.9028 R=3 -> collapse to (64, 32, 16, 8, 8)  [460.8s train, 161.3s eps, 4.1s pers]
+    seed 2 it1: widths=(64, 32, 16, 8, 8) acc=0.9044 R=0 -> collapse to (64, 32, 16, 8, 8)  [441.9s train, 112.9s eps, 3.3s pers]
+  -- seed 3 --
+    seed 3 it0: widths=(64, 32, 16, 8, 8, 8, 8, 8) acc=0.9107 R=2 -> collapse to (64, 32, 16, 8, 8, 8)  [458.0s train, 161.6s eps, 3.4s pers]
+    seed 3 it1: widths=(64, 32, 16, 8, 8, 8) acc=0.9044 R=1 -> collapse to (64, 32, 16, 8, 8)  [446.3s train, 130.1s eps, 4.2s pers]
+    seed 3 it2: widths=(64, 32, 16, 8, 8) acc=0.9091 R=0 -> collapse to (64, 32, 16, 8, 8)  [438.2s train, 113.1s eps, 3.8s pers]
+  -- seed 4 --
+    seed 4 it0: widths=(64, 32, 16, 8, 8, 8, 8, 8) acc=0.8981 R=1 -> collapse to (64, 32, 16, 8, 8, 8, 8)  [458.9s train, 162.9s eps, 4.4s pers]
+    seed 4 it1: widths=(64, 32, 16, 8, 8, 8, 8) acc=0.9044 R=1 -> collapse to (64, 32, 16, 8, 8, 8)  [458.1s train, 137.1s eps, 4.3s pers]
+    seed 4 it2: widths=(64, 32, 16, 8, 8, 8) acc=0.9122 R=2 -> collapse to (64, 32, 16, 8)  [441.6s train, 121.2s eps, 3.7s pers]
+    seed 4 it3: widths=(64, 32, 16, 8) acc=0.9075 R=0 -> collapse to (64, 32, 16, 8)  [430.0s train, 91.5s eps, 2.6s pers]
+
+======================================================================
+TABLE 1 -- trials at full depth (per seed)
+======================================================================
+   seed | test acc |   R |           blocks | collapsed widths
+      0 |   0.8887 |   1 |         [(7, 8)] | (64, 32, 16, 8, 8, 8, 8)
+      1 |   0.9248 |   1 |         [(6, 7)] | (64, 32, 16, 8, 8, 8, 8)
+      2 |   0.9028 |   3 | [(4, 5), (6, 8)] | (64, 32, 16, 8, 8)
+      3 |   0.9107 |   2 |         [(6, 8)] | (64, 32, 16, 8, 8, 8)
+      4 |   0.8981 |   1 |         [(5, 6)] | (64, 32, 16, 8, 8, 8, 8)
+  ---- mean acc 0.9050 +/- 0.0122, mean R 1.6 +/- 0.8; modal blocks [(7, 8)], modal collapsed (64, 32, 16, 8, 8, 8, 8)
+
+======================================================================
+TABLE 2 -- iterative simplification (aggregated by iteration)
+======================================================================
+  iter | #seeds | #hidden (modal) |   test acc (mean+-std) |  R (mean) | modal widths
+     0 |      5 |               8 |      0.9050 +/- 0.0122 |      1.60 | (64, 32, 16, 8, 8, 8, 8, 8)
+     1 |      5 |               7 |      0.9119 +/- 0.0092 |      0.40 | (64, 32, 16, 8, 8, 8, 8)
+     2 |      2 |               5 |      0.9107 +/- 0.0016 |      1.00 | (64, 32, 16, 8, 8)
+     3 |      1 |               4 |      0.9075 +/- 0.0000 |      0.00 | (64, 32, 16, 8)
+
+  converged hidden depth: 5.6 +/- 1.2 (from 8 layers); accuracy full 0.9050 +/- 0.0122 -> final 0.9135 +/- 0.0081
+
+======================================================================
+TABLE 3 -- runtime per stage (mean over all analyse passes)
+======================================================================
+           stage |   mean s |   std s |  mean MB
+           train |   450.77 |    9.88 |      5.9
+         epsilon |   138.27 |   22.29 |      3.2
+     persistence |     4.11 |    0.89 |      6.2
+   analysis only |   142.38 |         |   (epsilon + persistence, the topology cost; excludes training)
+  passes: 13 total over 5 seeds; N=300 analysis points, B=100 bootstrap
+
+  saved /home/edu/ltep_repo/results/cardio/alpha0.05_n300_w64-32-16-8-8-8-8-8_iter_20261113_231904/iterative_depth_accuracy.png
+
+  saved /home/edu/ltep_repo/results/cardio/alpha0.05_n300_w64-32-16-8-8-8-8-8_iter_20261113_231904/iterative_chains.json

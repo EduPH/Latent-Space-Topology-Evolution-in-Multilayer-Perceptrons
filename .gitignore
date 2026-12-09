@@ -11,3 +11,8 @@
 ltep/.DS_Store
 ltep/datasets/.DS_Store
 .DS_Store
+**/.DS_Store
+__pycache__/
+*.npz
+transformer_study/results*/
+transformer_study/figures/

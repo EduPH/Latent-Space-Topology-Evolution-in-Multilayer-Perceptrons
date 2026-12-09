@@ -13,6 +13,19 @@ and the **collapsed depth** (number of topological stages). Significance enters 
 the scale axis, via a bootstrap confidence band (Fasy et al.); the layer axis is then
 pure tracking.
 
+Besides the tower, the repository computes two readings that say what the tower can and
+cannot see:
+
+* the **separation ratio** `d(A,B) / median merge scale`, which tells layer by layer
+  whether the classes are cluster-shaped (where a degree-zero reading is informative);
+* the **degree-one certificate** `kappa_i = beta_1(K_i) - beta_1(M_i)`, which splits the
+  loops visible at a layer into those the output resolves and those it ignores.
+
+What the experiments support: an actionable depth selection for MLPs (cardiotocography,
+COIL-100 autoencoder), and a descriptive reading for pretrained ResNets and Vision
+Transformers on CIFAR-10 (where the class components assemble, and at which sub-layers).
+No compression claim is made for deep residual networks or Transformers.
+
 This is the analysis code for the paper *Latent Space Topology Evolution in Multilayer
 Perceptrons* ([arXiv:2506.01569](https://arxiv.org/abs/2506.01569)). See
 [Citation](#citation).
@@ -24,8 +37,8 @@ Perceptrons* ([arXiv:2506.01569](https://arxiv.org/abs/2506.01569)). See
 Requires Python >= 3.9.
 
 ```bash
-git clone <your-repo-url>
-cd package                       # the directory containing pyproject.toml
+git clone https://github.com/EduPH/Latent-Space-Topology-Evolution-in-Multilayer-Perceptrons.git
+cd Latent-Space-Topology-Evolution-in-Multilayer-Perceptrons
 pip install -e .                 # installs the `ltep` package (editable)
 ```
 
@@ -35,7 +48,8 @@ The core install pulls `numpy`, `scipy`, `gudhi`, `scikit-learn`, `matplotlib`,
 ```bash
 pip install -e ".[tf]"           # TensorFlow          -- cardio / COIL MLPs
 pip install -e ".[torch]"        # PyTorch/torchvision -- pretrained ResNet features
-pip install -e ".[tf,torch]"     # everything
+pip install -e ".[vit]"          # transformers/datasets/pandas -- Vision Transformer study
+pip install -e ".[tf,torch,vit]" # everything
 ```
 
 ---
@@ -43,13 +57,13 @@ pip install -e ".[tf,torch]"     # everything
 ## Repository tree
 
 ```
-package/
+.
 ├── pyproject.toml
 ├── README.md
 ├── PIPELINE.md                     # formal, definition-level reference for the method
 ├── ltep/                           # SHARED CORE — common logic in one place
-│   ├── pipeline.py                 #   select_epsilon (H0+H1 bands), convergence_depth,
-│   │                               #   collapsible_blocks / redundancy R, mlp_persistence
+│   ├── pipeline.py                 #   select_epsilon (H0+H1 bands, guarded H0 ladder),
+│   │                               #   convergence_depth, collapsible_blocks / R, mlp_persistence
 │   ├── bipersistence.py            #   composed (functoriality) H0 tower + bi-persistence band
 │   ├── metrics.py                  #   low-level TDA: persistence, Betti curves, tau band
 │   ├── plots.py                    #   layer-persistence diagrams, MLP barcodes, trajectories
@@ -61,19 +75,30 @@ package/
 │       ├── coil100.py              #     load_coil100, diameter_normalize, longest_h1_bar …
 │       ├── resnet_features.py      #     find_basic_blocks, extract_block_features, cifar_subsample
 │       ├── resnet.py               #     ResNet family RUNNER (see note below)
-│       ├── cifar_dense.py
 │       └── _mlp_persistence.py
-└── experiments/                    # per-dataset RUNNERS — loader + PARAMS + CLI
-    ├── cardio.py                   #   python -m experiments.cardio
-    ├── coil100.py                  #   python -m experiments.coil100
-    ├── circles.py                  #   python -m experiments.circles   (running toy example)
-    └── cifar_dense.py              #   python -m experiments.cifar_dense
+├── experiments/                    # per-dataset RUNNERS and analysis scripts
+│   ├── cardio.py                   #   python -m experiments.cardio
+│   ├── coil100.py                  #   python -m experiments.coil100
+│   ├── circles.py                  #   python -m experiments.circles   (running toy example)
+│   ├── resnet_margin.py            #   per-block separation ratio, probe, CKA (ResNet family)
+│   ├── resnet_trajectory.py        #   trajectory-flow figure (ResNet)
+│   ├── resnet_shallow.py           #   trains a shallow member of the family (ResNet-14)
+│   ├── kappa_lib.py                #   degree-one certificate: nerve M_i and kappa_i
+│   ├── kappa_resnet.py             #     … on the ResNet towers
+│   ├── kappa_coil.py               #     … on the COIL-100 autoencoder towers
+│   ├── flags_resnet.py             #   per-block guard flags under both scale rules
+│   ├── sweep_guards.sh             #   sensitivity of the reading to the guard thresholds
+│   └── time_fullband.py            #   H0-edge band vs full band timing
+├── transformer_study/              # Vision Transformer study (own README)
+│   ├── run.py, topology.py, extract_vit.py, baselines.py, layerdrop.py, config.py …
+│   ├── sweep_guards_vit.py, superclass_analysis.py, patch_tower.py, replot_vit.py …
+│   └── server_results/             #   saved readings (JSON/CSV) behind the paper's ViT tables
+└── reference_logs/                 # logs of the runs behind the paper's ResNet, COIL and
+                                    # certificate numbers (see "Reference logs" below)
 ```
 
-> **Note on the ResNet runner.** For historical reasons the ResNet family runner lives at
-> `ltep/datasets/resnet.py` and is invoked as `python -m ltep.datasets.resnet` (not
-> `experiments/resnet.py`, which is an older version). The commands below use the correct
-> path.
+> **Note on the ResNet runner.** The ResNet family runner lives in the package, at
+> `ltep/datasets/resnet.py`, and is invoked as `python -m ltep.datasets.resnet`.
 
 ---
 
@@ -130,7 +155,7 @@ Helper loaders/extractors are available if you want to reuse ours, e.g.
 
 ## Reproduce our experiments
 
-Run from the repo root (`package/`). Every run creates its own timestamped output folder
+Run from the repository root. Every run creates its own timestamped output folder
 under `results/<dataset>/` (`log.txt`, `params.json`, figures, JSON tables).
 
 ### Cardiotocography — deep tabular MLP (H0; actionable compression)
@@ -152,6 +177,12 @@ python -m experiments.cardio --full --biband \
 ### COIL-100 — dense autoencoder (H1-preserving feature; encoder collapse)
 
 ```bash
+# Depth-3 encoder: loop strength per layer, loop present / preserved per object.
+# Loads the cached model experiments/coil_ae_5obj.keras (the one analysed in the paper);
+# add --retrain to train a new one.
+python -m experiments.coil100 --select-by-loop --objects 5 --enc-depth 3 \
+    --bottleneck 32 --ae-width 256 --angles 24 --epochs 500
+
 # Encoder-depth collapse (5 -> 1) + non-topological depth-selection baselines
 # (reconstruction-only and CKA), over 5 seeds
 python -m experiments.coil100 --collapse-ae --baselines --select-by-loop \
@@ -161,9 +192,26 @@ python -m experiments.coil100 --collapse-ae --baselines --select-by-loop \
 
 ### ResNet family — pretrained CIFAR-10 (H0; scaling + redundancy diagnostic)
 
+The H0 scale rule carries two guards against noise-level significance (PIPELINE.md,
+Section 4.3). They are on by default; `LTEP_LADDER=original` switches them off.
+
 ```bash
 # Family analysis (H0-edge band makes the bootstrap fast); reports R / collapsed depth
 python -m ltep.datasets.resnet --all --seeds 5
+
+# Ablation: the same subsamples with the guards switched off
+LTEP_LADDER=original python -m ltep.datasets.resnet --all --seeds 5
+
+# Per-block guard flags under both rules, and sensitivity to the two thresholds
+LTEP_LADDER=guarded  python experiments/flags_resnet.py 20 32 44 56
+LTEP_LADDER=original python experiments/flags_resnet.py 20 32 44 56
+bash experiments/sweep_guards.sh | tee sweep_guards.log
+
+# Per-block separation ratio, linear probe and CKA (the margin figure)
+python experiments/resnet_margin.py 56 20 32 44
+
+# A shallow member of the family trained from scratch (ResNet-14, 160 epochs)
+python experiments/resnet_shallow.py --n 2 --epochs 160 --workers 4
 
 # With functoriality layer-composition (stride 2) and a larger subsample (N = 500)
 python -m ltep.datasets.resnet --all --seeds 5 --layer-stride 2 --per-class 50
@@ -174,6 +222,40 @@ python -m ltep.datasets.resnet --subsample-sweep --sweep-depth 56 \
 
 # Bi-persistence band on ResNet-56 (single subsample)
 python -m ltep.datasets.resnet --biband --sweep-depth 56 --per-class 50 --layer-stride 2
+```
+
+### Degree-one certificate — which loops the output resolves
+
+```bash
+# kappa_i at every layer of the ResNet towers (4 depths x 5 subsamples)
+python experiments/kappa_resnet.py 20 32 44 56
+
+# kappa_i on the COIL-100 autoencoder towers (encoder depths 1 and 5, 5 seeds)
+python experiments/kappa_coil.py
+```
+
+Both print one summary line per model and write `kappa_*.json`. On the ResNets the tower
+carries many degree-one classes and the nerve carries none in the first two stages; on
+the COIL autoencoder the nerve carries the rotation loop exactly in the runs where the
+tower's bar is essential.
+
+### Vision Transformers — CIFAR-10 class token (H0; separation ratio + tower)
+
+The study lives in `transformer_study/` and has its own README. In short:
+
+```bash
+cd transformer_study
+# ViT-B/16, 5 subsamples, guarded and original rule (N = 200); --n 500 for the larger sample
+python run.py --arch vit --subsamples 5 --clamp edge --ladder guarded  --save-raw --out results_vit_guarded
+python run.py --arch vit --subsamples 5 --clamp edge --ladder original --save-raw --out results_vit_orig
+
+# Guard-threshold sweep on the saved activations, superclass analysis, patch-token tower
+python sweep_guards_vit.py results_vit_guarded/<model>/cifar10
+python superclass_analysis.py results_vit_guarded
+python patch_tower.py patches_vitB.npz            # after extract_patches.py
+
+# Figures from the saved readings (no model needed)
+python replot_vit.py
 ```
 
 ### Running toy example (every pipeline step, fully visualisable)
@@ -202,6 +284,27 @@ results/<dataset>/<run-tag>_<timestamp>/
 The `<run-tag>` encodes the distinguishing parameters; a timestamp is appended so repeated
 runs never overwrite each other. Change the root with the `LTEP_RESULTS` environment
 variable (default `./results`).
+
+---
+
+## Reference logs
+
+`reference_logs/` holds the logs and tables of the runs behind the numbers in the paper
+that are not regenerated by a one-line command:
+
+```
+reference_logs/
+    resnet/family_guarded, family_original   family tables and per-stage timings (both rules)
+    resnet/biband_guarded, biband_original   bi-persistence band on ResNet-56
+    resnet/margin                            per-block separation ratio / probe / CKA
+    resnet/resnet14_*                        training log of the shallow member
+    guards/                                  per-block flags and the two threshold sweeps
+    certificate/                             kappa_i on the ResNets and on COIL-100
+    coil100/collapse_sweep, depth3_preservation.log
+    cardio/iterative_guarded                 iterated collapse with the guarded rule
+```
+
+The Vision Transformer readings are in `transformer_study/server_results/`.
 
 ---
 

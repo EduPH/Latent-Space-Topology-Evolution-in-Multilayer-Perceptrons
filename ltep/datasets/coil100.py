@@ -29,8 +29,7 @@ A classifier MUST become rotation-invariant to recognise objects, so the rotatio
 loop MUST die somewhere in the head. Finding where is the scientific payoff, and it
 is verifiable because we put the loop there.
 
-Requires (same dir): topological_metrics.py, mlp_persistence_convergence.py,
-VR_trajectories.py.  Data: tensorflow_datasets 'coil100' (auto-download) or a local
+Data: tensorflow_datasets 'coil100' (auto-download) or a local
 COIL-100 image directory (obj{N}__{angle}.png).
 """
 

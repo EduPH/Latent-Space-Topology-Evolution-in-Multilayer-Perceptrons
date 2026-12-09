@@ -1,0 +1,18 @@
+  cached subsample 0: N=200, 26 nodes
+  cached subsample 1: N=200, 26 nodes
+  cached subsample 2: N=200, 26 nodes
+  cached subsample 3: N=200, 26 nodes
+  cached subsample 4: N=200, 26 nodes
+-- guard 1 (noise fraction), split quantile 0.5
+noise_frac=0.05 split_q=0.50: R = 8.8+-1.7  collapsed = 16.2  beta0(attn_1) = 104   per subsample R=[11, 10, 6, 8, 9]
+noise_frac=0.10 split_q=0.50: R = 9.0+-1.4  collapsed = 16.0  beta0(attn_1) = 109   per subsample R=[11, 10, 7, 8, 9]
+noise_frac=0.15 split_q=0.50: R = 9.0+-1.4  collapsed = 16.0  beta0(attn_1) = 117   per subsample R=[11, 10, 7, 8, 9]
+noise_frac=0.25 split_q=0.50: R = 9.8+-3.1  collapsed = 15.2  beta0(attn_1) = 128   per subsample R=[11, 15, 6, 8, 9]
+noise_frac=0.35 split_q=0.50: R = 9.6+-3.2  collapsed = 15.4  beta0(attn_1) = 140   per subsample R=[11, 15, 6, 7, 9]
+noise_frac=0.45 split_q=0.50: R = 10.0+-3.3  collapsed = 15.0  beta0(attn_1) = 148   per subsample R=[11, 16, 7, 7, 9]
+noise_frac=0.55 split_q=0.50: R = 10.0+-3.3  collapsed = 15.0  beta0(attn_1) = 156   per subsample R=[11, 16, 7, 7, 9]
+-- guard 2 (split quantile; 0 = off), noise fraction 0.25
+noise_frac=0.25 split_q=0.00: R = 19.0+-1.7  collapsed = 6.0  beta0(attn_1) = 200   per subsample R=[19, 21, 20, 16, 19]
+noise_frac=0.25 split_q=0.25: R = 9.8+-3.1  collapsed = 15.2  beta0(attn_1) = 128   per subsample R=[11, 15, 6, 8, 9]
+noise_frac=0.25 split_q=0.50: R = 9.8+-3.1  collapsed = 15.2  beta0(attn_1) = 128   per subsample R=[11, 15, 6, 8, 9]
+noise_frac=0.25 split_q=0.75: R = 9.8+-3.1  collapsed = 15.2  beta0(attn_1) = 128   per subsample R=[11, 15, 6, 8, 9]

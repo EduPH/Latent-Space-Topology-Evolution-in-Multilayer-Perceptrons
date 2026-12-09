@@ -14,6 +14,7 @@ dependencies = ["numpy", "scipy", "gudhi", "scikit-learn", "matplotlib", "networ
 [project.optional-dependencies]
 tf = ["tensorflow"]
 torch = ["torch", "torchvision"]
+vit = ["torch", "transformers", "datasets", "pandas"]
 
 # Only the ltep package is installed. The root-level shims (pipeline.py, etc.)
 # and the experiments/ scripts are NOT part of the installed package -- they are
