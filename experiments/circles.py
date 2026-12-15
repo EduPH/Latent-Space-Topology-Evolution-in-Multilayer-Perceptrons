@@ -110,7 +110,8 @@ def make_pipeline_figure(reps, eps_res, conv, y, outdir):
     d1 = _finite_bars(np.asarray(st.persistence_intervals_in_dimension(1)).reshape(-1, 2))
     tau = float(eps_res["per_layer"][0].get("tau_H1") or 0.0)
 
-    fig, (axd, axb) = plt.subplots(1, 2, figsize=(9.2, 4.1),
+    plt.rcParams["font.size"] = 11.5         # paper print size (Fig. 2, 0.7 textwidth)
+    fig, (axd, axb) = plt.subplots(1, 2, figsize=(9.2, 3.3),
                                    gridspec_kw=dict(width_ratios=[1, 1.15]))
 
     # (1)+(2) layer persistence diagram + confidence band + significant H1
@@ -139,12 +140,12 @@ def make_pipeline_figure(reps, eps_res, conv, y, outdir):
                     edgecolors="red", linewidths=1.6, zorder=3)
         axd.annotate(f"{n_loops} significant $H_1$\nloops (the circles)",
                      xy=(sig[0, 0], sig[0, 1]), xytext=(0.06 * hi, 0.76 * hi),
-                     color="red", fontsize=9,
+                     color="red", fontsize=10.8,
                      arrowprops=dict(arrowstyle="->", color="red", lw=1))
     axd.set_xlim(0, hi); axd.set_ylim(0, hi)
     axd.set_xlabel("birth"); axd.set_ylabel("death")
-    axd.set_title("(1) layer persistence $+$ confidence set", fontsize=10)
-    axd.legend(fontsize=7, loc="lower right")
+    axd.set_title("(1) layer persistence $+$ confidence set", fontsize=12)
+    axd.legend(fontsize=8.4, loc="lower right")
 
     yk = 0
     for b, d in h1bars:                       # loops: birth-layer -> death-layer (x = resolved)
@@ -159,17 +160,17 @@ def make_pipeline_figure(reps, eps_res, conv, y, outdir):
         yk += 1
     axb.set_xticks(range(L)); axb.set_xticklabels(["input", "hidden", "output"])
     axb.set_yticks([]); axb.set_xlim(-0.15, L - 0.2); axb.set_ylim(-0.9, yk - 0.4)
-    axb.set_title("(3) MLP persistence", fontsize=10)
+    axb.set_title("(3) MLP persistence", fontsize=12)
     axb.legend([Line2D([0], [0], color="tab:red", lw=7, marker="x", markevery=[1],
                        mec="k", mfc="k"),
                 Line2D([0], [0], color="tab:blue", lw=7)],
                [f"{n_loops} $H_1$ loops ($\\times$ = resolved)",
-                f"{n_h0} $H_0$ classes (persist)"], fontsize=8,
+                f"{n_h0} $H_0$ classes (persist)"], fontsize=9.6,
                loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2, frameon=False)
-    fig.suptitle("MLP-persistence pipeline on two circles", fontsize=11)
-    fig.tight_layout(rect=(0, 0.07, 1, 0.94))
+    fig.tight_layout(rect=(0, 0.07, 1, 1))      # no suptitle: the paper caption names it
     p = os.path.join(outdir, "circles_pipeline.png")
-    fig.savefig(p, dpi=160); plt.close(fig); print("saved", os.path.basename(p))
+    fig.savefig(p, dpi=160, bbox_inches="tight"); plt.close(fig)
+    plt.rcParams["font.size"] = 10.0; print("saved", os.path.basename(p))
 
 
 def plot_pullback_complexes(reps, eps, outdir):
