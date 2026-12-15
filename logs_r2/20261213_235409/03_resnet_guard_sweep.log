@@ -1,0 +1,30 @@
+=== NOISE_FRAC=0.05 SPLIT_Q=0.5
+  -> ResNet-20: redundancy R = 1.0+/-0.0, collapsed depth = 9.0+/-0.0 of 10 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+  -> ResNet-56: redundancy R = 7.0+/-3.3, collapsed depth = 21.0+/-3.3 of 28 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+=== NOISE_FRAC=0.10 SPLIT_Q=0.5
+  -> ResNet-20: redundancy R = 1.7+/-0.9, collapsed depth = 8.3+/-0.9 of 10 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+  -> ResNet-56: redundancy R = 7.0+/-3.3, collapsed depth = 21.0+/-3.3 of 28 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+=== NOISE_FRAC=0.15 SPLIT_Q=0.5
+  -> ResNet-20: redundancy R = 1.7+/-0.9, collapsed depth = 8.3+/-0.9 of 10 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+  -> ResNet-56: redundancy R = 7.3+/-3.3, collapsed depth = 20.7+/-3.3 of 28 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+=== NOISE_FRAC=0.25 SPLIT_Q=0.5
+  -> ResNet-20: redundancy R = 2.0+/-1.4, collapsed depth = 8.0+/-1.4 of 10 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+  -> ResNet-56: redundancy R = 8.7+/-4.9, collapsed depth = 19.3+/-4.9 of 28 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+=== NOISE_FRAC=0.35 SPLIT_Q=0.5
+  -> ResNet-20: redundancy R = 2.3+/-1.2, collapsed depth = 7.7+/-1.2 of 10 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+  -> ResNet-56: redundancy R = 8.7+/-4.9, collapsed depth = 19.3+/-4.9 of 28 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+=== NOISE_FRAC=0.45 SPLIT_Q=0.5
+  -> ResNet-20: redundancy R = 2.3+/-1.2, collapsed depth = 7.7+/-1.2 of 10 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+  -> ResNet-56: redundancy R = 9.0+/-4.5, collapsed depth = 19.0+/-4.5 of 28 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+=== NOISE_FRAC=0.55 SPLIT_Q=0.5
+  -> ResNet-20: redundancy R = 2.7+/-1.7, collapsed depth = 7.3+/-1.7 of 10 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+  -> ResNet-56: redundancy R = 9.0+/-4.5, collapsed depth = 19.0+/-4.5 of 28 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+=== NOISE_FRAC=0.25 SPLIT_Q=0.0
+  -> ResNet-20: redundancy R = 2.0+/-1.4, collapsed depth = 8.0+/-1.4 of 10 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+  -> ResNet-56: redundancy R = 14.0+/-8.6, collapsed depth = 14.0+/-8.6 of 28 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+=== NOISE_FRAC=0.25 SPLIT_Q=0.25
+  -> ResNet-20: redundancy R = 2.0+/-1.4, collapsed depth = 8.0+/-1.4 of 10 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+  -> ResNet-56: redundancy R = 8.7+/-4.9, collapsed depth = 19.3+/-4.9 of 28 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+=== NOISE_FRAC=0.25 SPLIT_Q=0.75
+  -> ResNet-20: redundancy R = 2.0+/-1.4, collapsed depth = 8.0+/-1.4 of 10 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).
+  -> ResNet-56: redundancy R = 8.7+/-4.9, collapsed depth = 19.3+/-4.9 of 28 reps (read at layer-stride 1; R is a scale-dependent count and is noisy across input subsamples -- the stable reading is where merging concentrates, corroborated by the linear probe).

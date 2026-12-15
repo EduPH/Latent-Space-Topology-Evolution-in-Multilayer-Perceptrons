@@ -42,7 +42,7 @@ def run_task(cfg, tok, model, task, with_ppl=True):
         eps, tiers, infos = [], [], []
         t_band = time.perf_counter()
         for Xi in X:
-            sel = select_scale_h0_guarded if getattr(cfg, "ladder", "original") == "guarded" else select_scale_h0
+            sel = select_scale_h0_guarded if getattr(cfg, "ladder", "guarded") == "guarded" else select_scale_h0
             e, t, info = sel(Xi, cfg.alpha, cfg.n_bootstrap, rng)
             eps.append(e); tiers.append(t); infos.append(info)
         t_band = time.perf_counter() - t_band
@@ -50,14 +50,23 @@ def run_task(cfg, tok, model, task, with_ppl=True):
         t_pers = time.perf_counter()
         E = layerwise_tower(X, eps, E_out, clamp=cfg.clamp)
         stride = getattr(cfg, "read_stride", 1)
+        # The input token of a ViT ("embed") is the same vector for every image, so it is not a
+        # node of the tower (paper, supplement: 25 representations). It is still extracted and
+        # given a scale above, so the bootstrap draws are those of the earlier runs; under the
+        # clamp its edge set equals that of attn_1, so dropping it removes exactly the always-
+        # inert transition embed -> attn_1. The LM extractor's embed node (mean token embedding)
+        # is not constant and is kept.
+        start = 1 if (vit and names[0] == "embed") else 0
         if stride > 1:
             # composed tower (paper, Sec. combinatorial): every layer still constrains the edges,
-            # the tower is READ at a strided subset of nodes (always including embed and out)
-            idx = sorted(set(list(range(0, len(E) - 1, stride)) + [len(E) - 1]))
-            E_read, names_read = [E[i] for i in idx], [names[i] for i in idx]
-            X_read, eps_read = [X[i] for i in idx], [eps[i] for i in idx]
+            # the tower is READ at a strided subset of nodes (first node, every stride-th, out);
+            # for the ViT at stride 2 this is attn_1, mlp_1, ..., mlp_12, out (14 nodes)
+            idx = sorted(set([start] + [i for i in range(0, len(E) - 1, stride) if i > start]
+                             + [len(E) - 1]))
         else:
-            idx, E_read, names_read, X_read, eps_read = list(range(len(E))), E, names, X, eps
+            idx = list(range(start, len(E)))
+        E_read, names_read = [E[i] for i in idx], [names[i] for i in idx]
+        X_read, eps_read = [X[i] for i in idx], [eps[i] for i in idx]
         reading = read_tower(E_read, names_read)
         reading["read_idx"] = idx
         reading["time_band_s"] = t_band
@@ -160,7 +169,7 @@ if __name__ == "__main__":
     if a.preprocess: cfg.preprocess = a.preprocess
     cfg.save_raw = a.save_raw; cfg.skip_drop = a.skip_drop
     if a.arch: cfg.arch = a.arch
-    cfg.ladder = a.ladder or "original"
+    cfg.ladder = a.ladder or "guarded"              # the paper's rule; --ladder original = ablation
     cfg.read_stride = a.read_stride
     if a.output_cover: cfg.output_cover = a.output_cover
     if cfg.arch == "vit":

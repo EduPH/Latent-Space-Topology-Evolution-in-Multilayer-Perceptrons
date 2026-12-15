@@ -35,7 +35,7 @@ def run(depth, seeds=SEEDS):
         eps = pl.select_epsilon(lat, use_bootstrap=True, max_hom_dim=0, n_boot=pl.N_BOOT, rng=s)["epsilons_H0"]
         t_band = time.perf_counter() - t
         t = time.perf_counter()
-        conv = pl.convergence_depth(lat, eps, significance=False, augment_output=False, rng=s)
+        conv = pl.convergence_depth(lat, eps, significance=False, augment_output=False, rng=s, degrees=(0,))
         t_pers = time.perf_counter() - t
         R = conv["redundancy"]["redundancy"]
         rows.append(dict(seed=s, extract=t_ext, band=t_band, persistence=t_pers, R=int(R)))

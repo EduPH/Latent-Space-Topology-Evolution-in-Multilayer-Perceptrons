@@ -1,40 +1,29 @@
 #!/usr/bin/env python
 # coding: utf-8
 """
-resnet_family_comparison.py
-===========================
+ltep.datasets.resnet -- pretrained ResNet family (CIFAR-10) runner
+==================================================================
 
-Run the unified pipeline across the CIFAR-10 ResNet family (20/32/44/56) to report
-TWO things -- neither of which is a pruning claim:
+Reads the H0 layer-wise tower of the pretrained ResNet-20/32/44/56
+(chenyaofo/pytorch-cifar-models) on input subsamples of the CIFAR-10 test set, as in the
+paper's ResNet study: per-representation PCA to 10 components with global RMS
+normalisation, bootstrap band (alpha = 0.01, B = 100), guarded H0 ladder
+(LTEP_LADDER=original switches the guards off), and the H0 reading of the tower
+(active transitions, collapsible blocks, redundancy R, collapsed depth; degrees=(0,)).
+This is a descriptive redundancy diagnostic, not a pruning claim.
 
-  1. CONSISTENCY: d* vs total depth. Each model is SEPARATELY trained (these are not
-     truncations of one another), so this asks whether the topological convergence
-     depth behaves as a sensible, stable function of architecture depth. On compact
-     ResNets we EXPECT d* to sit near the end (H0 cluster-merging continues almost to
-     the logits) -- i.e. NO large inert block, so we explicitly do NOT claim pruning.
+Significance lives once, in the per-layer epsilon; the layer axis is a single full-data
+barcode (no resampling). Variation across input subsamples (--seeds) is the robustness
+check. --layer-stride k reads the composed H0 tower at every k-th block. Per-stage times
+are wall-clock without memory tracing; the paper's timing table comes from
+experiments/time_bands.py on an otherwise idle machine.
 
-  2. RUNTIME / MEMORY SCALING of MLP-persistence vs depth (number of representations
-     grows 10 -> 14 -> 18 -> 22 across the family). Per-stage seconds + peak MB, for
-     the paper's complexity section.
+    python -m ltep.datasets.resnet --all --seeds 5 --no-scaling      # family table
+    python -m ltep.datasets.resnet --all --seeds 5                   # + runtime-vs-N sketch
 
-Reuses extraction from diagnostic_pretrained_cifar.py and the pipeline from pipeline.py.
-
-NO-RESAMPLING DESIGN (matches the COIL classifier): significance lives ONCE, in the
-per-layer epsilon choice (the scale-axis bootstrap tau band). The layer axis
-(MLP-persistence) is then pure tracking -- every cycle/component present at the chosen
-epsilon is a real event, drawn and counted; d* and the stable-topology tail are read
-directly from the single full-data barcode's births/deaths. The across-SEED variation
-of d* (different data subsamples) is the robustness check; there is no within-run
-recurrence gate.
-
-Models (chenyaofo/pytorch-cifar-models, CIFAR-10): resnet20/32/44/56 = 6n+2, n=3/5/7/9.
-Blocks per model: 3*n  -> reps = 3*n + 1 (logits).  Top-1 ~92.6/93.5/94.0/94.4%.
-
-    python resnet_family_comparison.py                 # endpoints 20 & 56 (recommended start)
-    python resnet_family_comparison.py --all           # 20/32/44/56
-    python resnet_family_comparison.py --seeds 3        # average d* over seeds
-
-Network: torch.hub download needs github.com (your machine; NOT the sandbox).
+The default run also calls runtime_scaling (fast fraction-rule scales, ResNet-20, not a
+number of the paper); pass --no-scaling to skip it.
+Network: torch.hub needs github.com; CIFAR-10 is downloaded by torchvision.
 """
 
 import sys
@@ -265,9 +254,9 @@ def runtime_scaling(depth, per_class_values, prep="pca", seed=0,
                                          normalize=NORMALIZE) if prep == "pca"
                    else pl.preprocess_latents(reps, "raw"))
         eps = pl.select_epsilon(latents, use_bootstrap=False, rng=seed)["epsilons_H0"]
-        with rs.measure() as m:
+        with rs.measure(track_python_mem=False) as m:
             conv = pl.convergence_depth(latents, eps, significance=False,
-                                        augment_output=False, rng=seed)
+                                        augment_output=False, rng=seed, degrees=(0,))
         Ns.append(len(imgs)); secs.append(m["seconds"]); dstars.append(conv["d_star"])
         print(f"  N={len(imgs):4d}: MLP-persistence {m['seconds']:7.2f}s   d*={conv['d_star']}")
 
@@ -326,19 +315,19 @@ def subsample_sweep(depth, per_class_values, seeds, prep="pca", use_bootstrap=Tr
                        else pl.preprocess_latents(reps, "raw"))
             if layer_stride > 1:
                 read_idx = _read_indices(len(latents), layer_stride)
-                with rs.measure() as t_eps:
+                with rs.measure(track_python_mem=False) as t_eps:
                     eps = _composed_epsilons(latents, read_idx, use_bootstrap, n_boot, s)
-                with rs.measure() as t_pers:
+                with rs.measure(track_python_mem=False) as t_pers:
                     ct = composed_h0_tower(latents, eps, read_idx=read_idx)
                 R, coll = ct["redundancy"], ct["collapsed_depth"]
             else:
-                with rs.measure() as t_eps:
+                with rs.measure(track_python_mem=False) as t_eps:
                     eps = pl.select_epsilon(latents, use_bootstrap=use_bootstrap,
                                             max_hom_dim=0, n_boot=n_boot,
                                             rng=s)["epsilons_H0"]
-                with rs.measure() as t_pers:
+                with rs.measure(track_python_mem=False) as t_pers:
                     conv = pl.convergence_depth(latents, eps, significance=False,
-                                                augment_output=False, rng=s)
+                                                augment_output=False, rng=s, degrees=(0,))
                 R = conv["redundancy"]["redundancy"]
                 coll = conv["redundancy"]["collapsed_depth"]
             Rs.append(R); colls.append(coll); Ns.append(len(imgs))
@@ -435,7 +424,7 @@ def run_model(depth, seeds, prep="pca", full=True, layer_stride=1):
         imgs, _ = cifar_subsample(PER_CLASS, seed=s)
 
         # --- extraction (timed separately from persistence) ---
-        with rs.measure() as m_ext:
+        with rs.measure(track_python_mem=False) as m_ext:
             reps, names = extract_block_features(model, imgs)
         if prep == "pca":
             latents = pl.preprocess_latents(reps, "pca", n_components=PCA_K,
@@ -447,7 +436,7 @@ def run_model(depth, seeds, prep="pca", full=True, layer_stride=1):
         timings = {"extract": m_ext}
         t0 = time.perf_counter()
 
-        with rs.measure() as m:
+        with rs.measure(track_python_mem=False) as m:
             eps_res = pl.select_epsilon(latents, use_bootstrap=full, max_hom_dim=0,
                                         n_boot=pl.N_BOOT, rng=s)   # H0-only scale band
         timings["epsilon"] = m
@@ -455,9 +444,9 @@ def run_model(depth, seeds, prep="pca", full=True, layer_stride=1):
 
         # NO resampling on the layer axis: significance is already in the epsilon
         # choice, so MLP-persistence just tracks how the surviving features span layers.
-        with rs.measure() as m:
+        with rs.measure(track_python_mem=False) as m:
             conv = pl.convergence_depth(latents, eps, significance=False,
-                                        augment_output=False, rng=s)
+                                        augment_output=False, rng=s, degrees=(0,))
             # reported R/collapsed: composed H0 tower (faithful, all constraints kept);
             # at stride 1 this reads every layer, matching the simplex-tree tower.
             if layer_stride > 1:
@@ -482,7 +471,7 @@ def run_model(depth, seeds, prep="pca", full=True, layer_stride=1):
         for k, rec in timings.items():
             timings_acc[k].append((rec["seconds"], (rec.get("py_peak_bytes") or 0) / 1e6))
 
-        print(f"  seed {s}: R={R_seed} collapsed={coll_seed} carrier=H{carrier}  "
+        print(f"  seed {s}: R={R_seed} collapsed={coll_seed} (H0 reading)  "
               f"total={total:.2f}s")
 
     # ---- per-model seed-summary statistics ----
@@ -503,15 +492,13 @@ def run_model(depth, seeds, prep="pca", full=True, layer_stride=1):
           f"(read at layer-stride {layer_stride}; R is a scale-dependent count and is "
           f"noisy across input subsamples -- the stable reading is where merging "
           f"concentrates, corroborated by the linear probe).")
-    print(f"     carrier stability: {carrier_frac}  "
-          f"(dominant H{dom_carrier}: {dom_n}/{n_seeds})")
-    print(f"     {'stage':<16}{'median_s':>10}{'med_MB':>9}")
+    print(f"     {'stage':<16}{'median_s':>10}")
     stage_med = {}
     for k, vals in timings_acc.items():
         secs = np.median([v[0] for v in vals])
         mb = np.median([v[1] for v in vals])
         stage_med[k] = secs
-        print(f"     {k:<16}{secs:>10.2f}{mb:>9.1f}")
+        print(f"     {k:<16}{secs:>10.2f}")
 
     # MLP-persistence barcode for this model (from the last seed), block-labelled
     from ltep import plots

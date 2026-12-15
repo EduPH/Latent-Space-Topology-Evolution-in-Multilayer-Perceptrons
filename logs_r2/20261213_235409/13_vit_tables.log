@@ -1,0 +1,39 @@
+  results_vit_orig       <- server_results/results_vit_orig/aaraki_vit-base-patch16-224-in21k-finetuned-cifar10/cifar10
+  results_vit_guarded    <- server_results_r2/results_vit_guarded/aaraki_vit-base-patch16-224-in21k-finetuned-cifar10/cifar10
+  results_vitB_n500      <- server_results_r2/results_vitB_n500/aaraki_vit-base-patch16-224-in21k-finetuned-cifar10/cifar10
+  results_vitB_n500_s2   <- server_results_r2/results_vitB_n500_s2/aaraki_vit-base-patch16-224-in21k-finetuned-cifar10/cifar10
+  results_vitS_orig      <- server_results/results_vitS_orig/MF21377197_vit-small-patch16-224-finetuned-Cifar10/cifar10
+  results_vitS_guarded   <- server_results_r2/results_vitS_guarded/MF21377197_vit-small-patch16-224-finetuned-Cifar10/cifar10
+  results_vitS_n500      <- server_results_r2/results_vitS_n500/MF21377197_vit-small-patch16-224-finetuned-Cifar10/cifar10
+Table vit: R and collapsed depth (mean +- std over subsamples)
+model        N  rule                         R     collapsed  nodes   noise  probe>=0.95
+ViT-B/16   200  original            18.2+-2.1      6.8+-2.1      25     4-6  attn_11   (R per subsample [19, 20, 19, 14, 19])
+ViT-B/16   200  guarded              9.8+-3.1     15.2+-3.1      25       0  attn_11   (R per subsample [11, 15, 6, 8, 9])
+ViT-B/16   500  guarded              5.0+-2.4     20.0+-2.4      25       0  attn_11   (R per subsample [5, 7, 1, 4, 8])
+ViT-B/16   500  guarded, stride 2    1.6+-1.0     12.4+-1.0      14       0  ---   (R per subsample [2, 2, 0, 1, 3])
+ViT-S/16   200  original            17.4+-2.9      7.6+-2.9      25     1-7  attn_12   (R per subsample [17, 21, 20, 13, 16])
+ViT-S/16   200  guarded              8.0+-1.9     17.0+-1.9      25       0  attn_12   (R per subsample [11, 8, 6, 9, 6])
+ViT-S/16   500  guarded              3.4+-1.4     21.6+-1.4      25       0  attn_11   (R per subsample [4, 5, 3, 1, 4])
+
+Table vit_drop: top-1 accuracy after removing k sub-layers (no retraining)
+model, N      k    topo.  (n)     CKA    ang.  ang.blk   rand.
+ViT-B, 200    2    0.965    5   0.930   0.853    0.796   0.823
+ViT-B, 200    4    0.858    5   0.873   0.678    0.183   0.589
+ViT-B, 200    6    0.722    5   0.311   0.384    0.162   0.462
+ViT-B, 200    8    0.337    4   0.087   0.091    0.117   0.311
+            full model accuracy 0.977
+ViT-B, 500    2    0.971    4   0.936   0.841    0.798   0.810
+ViT-B, 500    4    0.645    4   0.874   0.668    0.190   0.622
+ViT-B, 500    6    0.469    2   0.521   0.373    0.168   0.486
+ViT-B, 500    8    0.268    1   0.099   0.093    0.114   0.235
+            full model accuracy 0.976
+ViT-S, 200    2    0.810    5   0.542   0.753    0.753   0.688
+ViT-S, 200    4    0.459    5   0.303   0.747    0.561   0.293
+ViT-S, 200    6    0.158    5   0.115   0.447    0.294   0.157
+ViT-S, 200    8    0.127    3   0.119   0.157    0.152   0.111
+            full model accuracy 0.989
+ViT-S, 500    2    0.844    4   0.514   0.737    0.737   0.633
+ViT-S, 500    4    0.239    3   0.286   0.733    0.564   0.301
+ViT-S, 500    6      ---    0   0.141   0.455    0.305   0.148
+ViT-S, 500    8      ---    0   0.132   0.165    0.147   0.105
+            full model accuracy 0.984

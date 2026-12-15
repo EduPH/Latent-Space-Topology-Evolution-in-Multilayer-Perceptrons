@@ -43,7 +43,8 @@ pip install -e .                 # installs the `ltep` package (editable)
 ```
 
 The core install pulls `numpy`, `scipy`, `gudhi`, `scikit-learn`, `matplotlib`,
-`networkx`. Backend-specific dependencies used only by some dataset loaders are optional:
+`networkx`; `import ltep` needs nothing else. Backend-specific dependencies used only by
+some dataset loaders are optional:
 
 ```bash
 pip install -e ".[tf]"           # TensorFlow          -- cardio / COIL MLPs
@@ -62,6 +63,7 @@ pip install -e ".[tf,torch,vit]" # everything
 ├── README.md
 ├── PIPELINE.md                     # formal, definition-level reference for the method
 ├── ltep/                           # SHARED CORE — common logic in one place
+│   ├── __init__.py
 │   ├── pipeline.py                 #   select_epsilon (H0+H1 bands, guarded H0 ladder),
 │   │                               #   convergence_depth, collapsible_blocks / R, mlp_persistence
 │   ├── bipersistence.py            #   composed (functoriality) H0 tower + bi-persistence band
@@ -88,10 +90,12 @@ pip install -e ".[tf,torch,vit]" # everything
 │   ├── kappa_coil.py               #     … on the COIL-100 autoencoder towers
 │   ├── flags_resnet.py             #   per-block guard flags under both scale rules
 │   ├── sweep_guards.sh             #   sensitivity of the reading to the guard thresholds
+│   ├── time_bands.py               #   per-stage timings of the ResNet family (no memory tracing)
 │   └── time_fullband.py            #   H0-edge band vs full band timing
 ├── transformer_study/              # Vision Transformer study (own README)
 │   ├── run.py, topology.py, extract_vit.py, baselines.py, layerdrop.py, config.py …
 │   ├── sweep_guards_vit.py, superclass_analysis.py, patch_tower.py, replot_vit.py …
+│   ├── tables_vit.py               #   the paper's ViT tables from the saved readings
 │   └── server_results/             #   saved readings (JSON/CSV) behind the paper's ViT tables
 └── reference_logs/                 # logs of the runs behind the paper's ResNet, COIL and
                                     # certificate numbers (see "Reference logs" below)
@@ -123,7 +127,8 @@ eps = pl.select_epsilon(latents, max_hom_dim=0)["epsilons_H0"]   # H0 (component
 #   use max_hom_dim=1 and ["epsilons_H1"] to also track loops
 
 # 3. Read the MLP-persistence tower: collapsible blocks, redundancy R, collapsed depth.
-conv = pl.convergence_depth(latents, eps, significance=False)
+#    degrees=(0,) for an H0 reading; R = (L-1) - #active transitions (paper, Def. stages).
+conv = pl.convergence_depth(latents, eps, significance=False, degrees=(0,))
 red  = conv["redundancy"]
 print("R =", red["redundancy"], " collapsed depth =", red["collapsed_depth"])
 print("collapsible blocks:", red["collapsible_blocks"])
@@ -197,7 +202,11 @@ Section 4.3). They are on by default; `LTEP_LADDER=original` switches them off.
 
 ```bash
 # Family analysis (H0-edge band makes the bootstrap fast); reports R / collapsed depth
-python -m ltep.datasets.resnet --all --seeds 5
+python -m ltep.datasets.resnet --all --seeds 5 --no-scaling
+
+# Per-stage wall-clock times of the paper (no memory tracing; run on an idle machine)
+python experiments/time_bands.py 20 32 44 56
+python experiments/time_fullband.py 56
 
 # Ablation: the same subsamples with the guards switched off
 LTEP_LADDER=original python -m ltep.datasets.resnet --all --seeds 5
@@ -254,8 +263,9 @@ python sweep_guards_vit.py results_vit_guarded/<model>/cifar10
 python superclass_analysis.py results_vit_guarded
 python patch_tower.py patches_vitB.npz            # after extract_patches.py
 
-# Figures from the saved readings (no model needed)
+# Figures and tables of the paper from the saved readings (no model needed)
 python replot_vit.py
+python tables_vit.py
 ```
 
 ### Running toy example (every pipeline step, fully visualisable)
@@ -305,6 +315,11 @@ reference_logs/
 ```
 
 The Vision Transformer readings are in `transformer_study/server_results/`.
+
+The ResNet family, guard-flag, bi-persistence and COIL logs above were produced before the
+reading of the tower was aligned with the paper's definitions (H0-only active transitions
+for H0 readings, a death at the last tracked layer counted as a death, R = (L-1) - #active
+with no forced stage before the output); regenerate them with the commands above.
 
 ---
 

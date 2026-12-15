@@ -53,19 +53,26 @@ different filtration axes, and read separately for H0 and H1:
     tabular data (e.g. cardiotocography) by H0. The pipeline reports both and lets
     the data decide -- it does not assume H1 always carries it.
 
-PRUNING / CONVERGENCE
----------------------
-d* = the last layer at which any GENUINE event (a born or a finitely-resolved
-feature, over both dimensions) occurs. Layers beyond d* see no genuine topological
-event -> inert / prunable. d* comes with a stability read (how much the last-event
-layer wobbles across the same row-resamples); assert pruning only when stable.
+READING THE TOWER (paper: Definitions "Active transition", "Stages and collapsible blocks")
+--------------------------------------------------------------------------------------
+The method used in the paper reads the single full-data barcode (convergence_depth with
+significance=False; significance lives only in the per-layer epsilon). A transition
+i-1 -> i is ACTIVE if a tracked feature is born at i or has a FINITE death at i (a death
+exactly at the last tracked layer is finite; only an infinite bar is essential). The
+active transitions split the representations 0..L-1 into stages; a stage of length >= 2
+is a collapsible block, R = sum(|S| - 1) = (L - 1) - #active, and the collapsed depth is
+the number of stages (collapsible_blocks). `degrees` selects the tracked degrees: (0,)
+for an H0 reading (cardio, ResNet, ViT), (1,) or (0, 1) where loops are read (COIL).
+
+The section "TWO AXES" above also describes an optional layer-axis recurrence test
+(significance=True) and the tail depth d*; both are kept for completeness and are not
+used for any number in the paper.
 
 PRE-COMMITTED PARAMETERS
 ------------------------
 The constants below are fixed once and reported, never retuned after seeing an
-accuracy curve. There is no free scale parameter on the layer axis: significance is
-the bootstrap recurrence frequency at level (1 - ALPHA), the same ALPHA used by the
-scale-axis band.
+accuracy curve. ALPHA is a default only: every experiment sets its own pre-committed
+level with set_alpha (0.05 cardio / COIL, 0.01 ResNet / ViT).
 
 UNITS NOTE (carry into the manuscript)
 --------------------------------------
@@ -74,8 +81,7 @@ distortion of a delta-net is bounded by the covering radius delta, NOT by the
 squared threshold. delta_net_sparsify returns kept indices for a delta given in
 actual distance; restate the manuscript claim as the covering radius accordingly.
 
-Depends on (same directory): topological_metrics.py, runtime_sensitivity.py,
-VR_trajectories.py.
+Depends on the sibling modules ltep.vr, ltep.metrics and ltep.runtime.
 """
 
 from collections import Counter
@@ -100,10 +106,10 @@ from .runtime import _safe_bottleneck, sparsify_delta_net
 # ----------------------------------------------------------------------------
 # Pre-committed parameters (report these; do not retune)
 # ----------------------------------------------------------------------------
-ALPHA = 0.01            # confidence level for the scale-axis bootstrap band (tau).
-                        # 0.01 (stricter) chosen for the paper: 0.05 left the H0
-                        # epsilon too small (too many noise components). Significance
-                        # now lives ONLY here -- the layer axis does no resampling.
+ALPHA = 0.01            # default level of the scale-axis bootstrap band (tau); each
+                        # experiment pre-commits its own via set_alpha (paper: 0.05 cardio
+                        # and COIL, 0.01 ResNet and ViT). Significance lives ONLY here --
+                        # the layer axis does no resampling.
 N_BOOT = 100            # bootstrap replicates for the scale-axis significance band
 USE_BOOTSTRAP = True    # principled band on the headline run; set False only for
                         # speed inside an inner sweep (then tau uses the fraction rule)
@@ -123,7 +129,9 @@ TAU_FLOOR_FRAC = 1e-2   # tau below this fraction of the cloud diameter => degen
 #   guard 1: n_sig > H0_NOISE_FRAC * N  => noise-level significance: no tier 1, the layer is
 #            read at the coarsest split and flagged (h0_noise_level).
 #   guard 2: the coarsest split is searched among merge scales >= the H0_SPLIT_Q quantile
-#            (default: the median), so a near-duplicate pair cannot be selected.
+#            (default: the median), so a near-duplicate pair cannot be selected. It is
+#            applied when the layer has at least 4 merge scales (always the case at the
+#            paper's N >= 200).
 # Environment: LTEP_LADDER=original switches both guards off (ablation);
 #              LTEP_NOISE_FRAC and LTEP_SPLIT_Q set the two thresholds (sensitivity sweep).
 import os as _os
@@ -296,10 +304,12 @@ def select_epsilon(latents, use_bootstrap=USE_BOOTSTRAP, n_boot=None, alpha=None
     dict(epsilons_H0=[...], epsilons_H1=[...], epsilons=<alias of H1>,
          per_layer=[dict(layer, eps_H0, eps_H1, eps_H0_used, eps_H1_used, tau_H0, tau_H1,
                          n_sig_H0, n_sig_H1, h0_tier, h1_tier, h1_significant,
-                         h0_fallback, h1_fallback, capped, h0_separability, degenerate), ...])
-    where h{0,1}_tier in {1,2,3}; h1_significant == (h1_tier == 1); the *_fallback flags
-    mark tier 3 (geometric heuristic); h0_separability marks the H0 most-persistent-split
-    fallback used when no component clears tau.
+                         h0_fallback, h1_fallback, capped, h0_separability, degenerate,
+                         h0_noise_level), ...])
+    where h{0,1}_tier in {1,2,3} is the tier actually applied; h1_significant ==
+    (h1_tier == 1); the *_fallback flags mark tier 3 (geometric heuristic);
+    h0_separability marks the H0 coarsest-split rule (tier 2); h0_noise_level marks a layer
+    where guard 1 fired (n_sig_H0 > H0_NOISE_FRAC * N, so tier 1 was skipped).
     """
     alpha = ALPHA if alpha is None else alpha       # resolve at call time
     n_boot = N_BOOT if n_boot is None else n_boot
@@ -340,10 +350,10 @@ def select_epsilon(latents, use_bootstrap=USE_BOOTSTRAP, n_boot=None, alpha=None
             eps0_used, capped0 = _guard_h0_epsilon(X, eps0, tau0)
         else:                                   # no significant scale -> coarsest genuine split
             eps_sep = _h0_separability_epsilon(X)
-            if eps_sep is not None:
-                eps0_used, sep0 = float(eps_sep), True
+            if eps_sep is not None:             # tier 2 (also when guard 1 fired: report the
+                eps0_used, sep0, tier0 = float(eps_sep), True, 2   # tier actually applied)
             elif eps0 is not None:              # tier-2 alive-window if no split available
-                eps0_used = float(eps0)
+                eps0_used, tier0 = float(eps0), 2
             else:                               # tier 3: degenerate cloud
                 eps0_used, tier0 = _median_pairwise(X), 3
         if eps0_used is None:                   # safety net: never emit a None epsilon
@@ -459,6 +469,14 @@ def _cap_and_bars(intervals, cap):
     return arr
 
 
+def _essential_mask(intervals):
+    """True for bars that never die (death = inf). Must be read BEFORE capping: after
+    _cap_and_bars a finite death at the last tracked layer equals the cap and would be
+    indistinguishable from an essential bar."""
+    arr = np.asarray(intervals, float).reshape(-1, 2)
+    return ~np.isfinite(arr[:, 1]) if arr.size else np.zeros(0, bool)
+
+
 def _caps(L, exclude_output=True):
     """Layer-index caps per dimension. H0 spans 0..L-1. H1 spans 0..L-2 when the
     last layer is a true (~1-D) OUTPUT that cannot carry a loop; when the last layer
@@ -559,7 +577,7 @@ def _active_transitions(per_dim, L):
     return sorted(a for a in active if 1 <= a <= L - 1)
 
 
-def collapsible_blocks(per_dim, L, protect_output=True):
+def collapsible_blocks(per_dim, L, protect_output=False):
     """Reformulated convergence: partition layers 0..L-1 into topological STAGES
     separated by the active transitions, and report which stages can be COLLAPSED.
 
@@ -572,10 +590,17 @@ def collapsible_blocks(per_dim, L, protect_output=True):
       stages             : (start, end) inclusive layer ranges, contiguous, covering 0..L-1
       collapsible_blocks : the stages with end > start (the prunable runs)
       redundancy         : sum(end-start) = removable layers = (L-1) - #active
+                           (the paper's R = m+1 - #active, with L = m+2 representations)
       collapsed_depth    : number of stages (depth after collapsing every block)
 
-    protect_output keeps the final ~1-D output as its own stage (a distinct
-    representation, never merged into a hidden block) even when it is inert."""
+    per_dim holds the TRACKED degrees only: pass {0: per_dim[0]} for an H0 reading (or use
+    convergence_depth(..., degrees=(0,))).
+
+    protect_output=False (default, the paper's definition): the output joins the last stage
+    when the transition into it is inert; that block is then represented by the output
+    (collapsed_hidden_widths drops all its hidden layers). protect_output=True forces a
+    boundary before the output, so R can be one lower than the paper's formula; kept only
+    for comparison with runs made before this change."""
     active = _active_transitions(per_dim, L)
     cuts = set(active)
     if protect_output and L >= 1:
@@ -594,13 +619,20 @@ def collapsible_blocks(per_dim, L, protect_output=True):
 
 
 def collapsed_hidden_widths(hidden_widths, blocks):
-    """Reduce a hidden-width tuple by collapsing each block to its first layer.
-    Representation i (1-based over latents) is hidden layer i-1, so within a block
-    (p, q) we keep rep p and drop reps p+1..q. Output/input reps carry no hidden
-    width and are unaffected. Returns the collapsed hidden-width tuple."""
+    """Reduce a hidden-width tuple by collapsing each block to one representative.
+
+    Representation i (over latents) is hidden layer i-1; the output is representation
+    len(hidden_widths)+1. A block (p, q) keeps rep p and drops reps p+1..q, except a block
+    that ends at the output, which is represented by the output and drops hidden reps
+    p..q-1 (p >= 1). Input/output reps carry no hidden width. The number of hidden layers
+    removed is therefore sum(q - p) = R."""
+    out_idx = len(hidden_widths) + 1
     drop = set()
     for p, q in blocks:
-        drop.update(range(p + 1, q + 1))      # keep the first layer of the block
+        if q == out_idx and p >= 1:
+            drop.update(range(p, q))          # the output represents the block
+        else:
+            drop.update(range(p + 1, q + 1))  # keep the first layer of the block
     return tuple(w for j, w in enumerate(hidden_widths) if (j + 1) not in drop)
 
 
@@ -619,10 +651,17 @@ def _stability(values, agreement_min):
 def convergence_depth(latents, epsilons, significance=True,
                       n_resample=CONV_N_RESAMPLE, subsample_frac=CONV_SUBSAMPLE_FRAC,
                       alpha=ALPHA, max_dim=MAX_DIMENSION, augment_output=True,
-                      exclude_output=True, agreement_min=AGREEMENT_MIN, rng=None):
+                      exclude_output=True, agreement_min=AGREEMENT_MIN, rng=None,
+                      degrees=(0, 1)):
     """
     Read the MLP-persistence barcode and report, PER DIMENSION, which features are
-    resolved and by which layer, plus the convergence/pruning depth d*.
+    resolved and by which layer, the stages / collapsible blocks / redundancy R
+    (under 'redundancy', computed over the tracked `degrees` only), and the legacy
+    tail depth d*.
+
+    degrees : homology degrees whose events define the active transitions. Use (0,)
+      for an H0 reading (the paper's cardio, ResNet and ViT readings): with max_dim=2 the
+      tower also carries H1 bars, which must not enter an H0 reading of R.
 
     significance=True (optional): bars are additionally qualified by bootstrap
       recurrence over row-resamples (re-propagated through the fixed net). This adds a
@@ -649,18 +688,23 @@ def convergence_depth(latents, epsilons, significance=True,
     cap = _caps(L, exclude_output=exclude_output)
     ref_bars = {k: _cap_and_bars(ref["mlp_intervals_by_dim"][k], cap[k])
                 for k in (0, 1)}
+    ref_essential = {k: _essential_mask(ref["mlp_intervals_by_dim"][k]) for k in (0, 1)}
+    degrees = tuple(sorted(set(int(k) for k in degrees)))
 
     if not significance:
         per_dim = {}
         for k in (0, 1):
-            evs = [dict(birth=int(round(b)), death=int(round(d)),
-                        essential=(int(round(d)) >= cap[k]))
-                   for b, d in ref_bars[k]]
+            # essential = the bar never dies (inf); a finite death AT the cap is a real
+            # resolution at the last tracked layer and counts as an event there.
+            evs = [dict(birth=int(round(b)), death=int(round(d)), essential=bool(ess))
+                   for (b, d), ess in zip(ref_bars[k], ref_essential[k])]
             per_dim[k] = _summarise_dim(cap[k], evs)
         d_star, inert = _dstar_from_dims(per_dim, L)
         return dict(significance=False, n_layers=L, ref_bars=ref_bars,
+                    ref_essential=ref_essential, exclude_output=exclude_output,
                     per_dim=per_dim, d_star=d_star, inert_layers=inert,
-                    redundancy=collapsible_blocks(per_dim, L),
+                    degrees=degrees,
+                    redundancy=collapsible_blocks({k: per_dim[k] for k in degrees}, L),
                     d_star_stability=None, n_replicates_ok=0,
                     pullback_trees=ref["pullback_trees"])
 
@@ -712,7 +756,8 @@ def convergence_depth(latents, epsilons, significance=True,
                 ref_bars=ref_bars, per_dim=per_dim, event_cells=kept,
                 event_cells_all=all_cells, d_star=d_star,
                 d_star_aggregate=d_star_aggregate, inert_layers=inert,
-                redundancy=collapsible_blocks(per_dim, L),
+                ref_essential=ref_essential, exclude_output=exclude_output, degrees=degrees,
+                redundancy=collapsible_blocks({k: per_dim[k] for k in degrees}, L),
                 d_star_stability=stability,
                 pullback_trees=ref["pullback_trees"])
 

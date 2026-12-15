@@ -6,10 +6,10 @@ Definition 'Active transition' / 'Stages and collapsible blocks', Section III-D 
 supplement's 'three-tier ladder'. Degree 0 only (the paper's diagnostic carrier), so the
 layer diagrams are MST edge weights and no simplicial complex beyond the 1-skeleton is built.
 
-NOTE (to reconcile with the original code): tier 1 reads 'the plateau at that count' as the
-widest constant-beta_0 interval inside the window tau < eps <= max{e_j > tau}; if the original
-implementation uses a different reading, replace `select_scale_h0` by it. Everything else is
-mechanical.
+Tier 1 reads 'the plateau at that count' as the widest constant-beta_0 interval above tau,
+capped at the largest significant merge scale, which is the convention of ltep.metrics /
+ltep.pipeline (the eps grid differs slightly: here it spans the merge scales). R follows
+the paper's formula R = (number of nodes - 1) - #active, as ltep.pipeline.collapsible_blocks.
 """
 import numpy as np
 from scipy.spatial.distance import pdist, squareform
@@ -280,7 +280,10 @@ def read_tower(E, names):
     stages.append(cur)
     R = sum(len(s) - 1 for s in stages)
     blocks = [s for s in stages if len(s) >= 2]
-    inert_nodes = [names[n] for s in blocks for n in s[1:]]           # removable (sub)layers (names): all but the first of each block
+    last = len(E) - 1
+    # removable (sub)layers: all but one representative per block; the representative is the
+    # first node, except for a block that ends at the output, which the output represents
+    inert_nodes = [names[n] for s in blocks for n in (s[:-1] if s[-1] == last else s[1:])]
     attribution = {}
     for i in active:
         kind = names[i].split("_")[0]

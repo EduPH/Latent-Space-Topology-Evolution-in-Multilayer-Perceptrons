@@ -1,0 +1,120 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797217914.228884 2271811 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797217914.282972 2271811 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797217923.630015 2271811 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+W0000 00:00:1797217925.922391 2271811 gpu_device.cc:2365] Cannot dlopen some GPU libraries. Please make sure the missing libraries mentioned above are installed properly if you would like to use GPU. Follow the guide at https://www.tensorflow.org/install/gpu for how to download and setup the required libraries for your platform.
+Skipping registering GPU devices...
+Dataset shape: (2126, 21)  class balance: [1097 1029]
+
+######################################################################
+# BASELINE TRIALS over 5 seeds (full widths=(64, 32, 16, 8, 8, 8, 8, 8))
+######################################################################
+
+  -- seed 0 --
+
+======================================================================
+BASELINE COMPARISON (matched-depth layer-removal rules)
+======================================================================
+  full network (64, 32, 16, 8, 8, 8, 8, 8)  acc 0.9107; remove R=1 hidden layer(s)
+
+                        rule |     layers removed |             test acc
+      topological (collapse) |                [6] |               0.9185
+          representation CKA |                [6] |               0.9044
+          random (mean+-std) |           (varied) | 0.9191 +/- 0.0102
+        random (worst..best) |                    | 0.9013 .. 0.9310
+
+  verdict: topological - random(mean) = -0.0006; topological - CKA = +0.0141  (positive => topological localisation helps)
+  runtime: 7 baseline retrains, 3172.3s total (453.2s/retrain)
+
+  -- seed 1 --
+
+======================================================================
+BASELINE COMPARISON (matched-depth layer-removal rules)
+======================================================================
+  full network (64, 32, 16, 8, 8, 8, 8, 8)  acc 0.9201; remove R=3 hidden layer(s)
+
+                        rule |     layers removed |             test acc
+      topological (collapse) |          [5, 6, 7] |               0.9122
+          representation CKA |          [4, 5, 6] |               0.9122
+          random (mean+-std) |           (varied) | 0.9166 +/- 0.0065
+        random (worst..best) |                    | 0.9044 .. 0.9216
+
+  verdict: topological - random(mean) = -0.0044; topological - CKA = +0.0000  (positive => topological localisation helps)
+  runtime: 7 baseline retrains, 3046.1s total (435.2s/retrain)
+
+  -- seed 2 --
+
+======================================================================
+BASELINE COMPARISON (matched-depth layer-removal rules)
+======================================================================
+  full network (64, 32, 16, 8, 8, 8, 8, 8)  acc 0.9263; remove R=1 hidden layer(s)
+
+                        rule |     layers removed |             test acc
+      topological (collapse) |                [7] |               0.9075
+          representation CKA |                [5] |               0.9154
+          random (mean+-std) |           (varied) | 0.9075 +/- 0.0048
+        random (worst..best) |                    | 0.9013 .. 0.9154
+
+  verdict: topological - random(mean) = -0.0000; topological - CKA = -0.0078  (positive => topological localisation helps)
+  runtime: 7 baseline retrains, 3160.0s total (451.4s/retrain)
+
+  -- seed 3 --
+
+======================================================================
+BASELINE COMPARISON (matched-depth layer-removal rules)
+======================================================================
+  full network (64, 32, 16, 8, 8, 8, 8, 8)  acc 0.9075; remove R=1 hidden layer(s)
+
+                        rule |     layers removed |             test acc
+      topological (collapse) |                [7] |               0.9357
+          representation CKA |                [5] |               0.9091
+          random (mean+-std) |           (varied) | 0.9157 +/- 0.0072
+        random (worst..best) |                    | 0.9044 .. 0.9248
+
+  verdict: topological - random(mean) = +0.0201; topological - CKA = +0.0266  (positive => topological localisation helps)
+  runtime: 7 baseline retrains, 3157.7s total (451.1s/retrain)
+
+  -- seed 4 --
+
+======================================================================
+BASELINE COMPARISON (matched-depth layer-removal rules)
+======================================================================
+  full network (64, 32, 16, 8, 8, 8, 8, 8)  acc 0.9107; remove R=3 hidden layer(s)
+
+                        rule |     layers removed |             test acc
+      topological (collapse) |          [4, 6, 7] |               0.9107
+          representation CKA |          [4, 6, 7] |               0.9091
+          random (mean+-std) |           (varied) | 0.9088 +/- 0.0030
+        random (worst..best) |                    | 0.9028 .. 0.9107
+
+  verdict: topological - random(mean) = +0.0019; topological - CKA = +0.0016  (positive => topological localisation helps)
+  runtime: 7 baseline retrains, 3038.4s total (434.1s/retrain)
+
+======================================================================
+BASELINE TRIALS -- per-seed paired accuracies (matched removal depth)
+======================================================================
+  seed |  R |    full |    topo |     CKA | rand(mean) | topo-rand | topo-CKA
+     0 |  1 |  0.9107 |  0.9185 |  0.9044 |     0.9191 |   -0.0006 |  +0.0141
+     1 |  3 |  0.9201 |  0.9122 |  0.9122 |     0.9166 |   -0.0044 |  +0.0000
+     2 |  1 |  0.9263 |  0.9075 |  0.9154 |     0.9075 |   -0.0000 |  -0.0078
+     3 |  1 |  0.9075 |  0.9357 |  0.9091 |     0.9157 |   +0.0201 |  +0.0266
+     4 |  3 |  0.9107 |  0.9107 |  0.9091 |     0.9088 |   +0.0019 |  +0.0016
+
+  paired mean (topo - random) = +0.0034 +/- 0.0086   (n=5 seeds)
+  paired mean (topo - CKA)    = +0.0069 +/- 0.0121
+  topo >= random in 2/5 seeds; topo >= CKA in 4/5 seeds
+  (positive paired deltas => topological LOCALISATION beats a matched-count removal by random position or CKA similarity)
+
+======================================================================
+BASELINE TRIALS -- runtime per stage (mean over seeds)
+======================================================================
+                   stage |   mean s |   std s
+         analysis: train |   460.20 |    3.62
+       analysis: epsilon |   151.63 |    0.93
+   analysis: persistence |     4.46 |    0.55
+       baseline retrains |  3114.90 |   59.55   (7 retrains/seed: topo+CKA+5 random)
+  N=300 analysis points, B=100 bootstrap, 5 seeds
+
+  saved /home/edu/ltep_repo/results/cardio/alpha0.05_n300_w64-32-16-8-8-8-8-8_20261214_031151/baselines.json

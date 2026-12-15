@@ -17,7 +17,8 @@ latent representations stop reorganising topologically**.
 Significance enters **once**, on the **scale axis**: a bootstrap confidence band at
 level $1-\alpha$ fixes, per layer, the resolution(s) $\varepsilon_i$ at which features
 count as real. The **layer axis** is then pure *tracking* — a single full-data
-barcode whose births/deaths give the convergence depth $d^\*$. $H_0$ (components) and
+barcode whose births/deaths give the active transitions, the collapsible blocks and
+the redundancy $R$ (Section 6). $H_0$ (components) and
 $H_1$ (loops) live at different scales, so each gets its **own** $\varepsilon$
 sequence and its **own** barcode; the two are never merged.
 
@@ -199,9 +200,12 @@ chosen $\varepsilon$ is genuine information from that layer. The MLP-persistence
 barcode (C2) is therefore read directly — a single full-data barcode, all bars drawn,
 repeated cells shown as multiplicities. From it, per dimension $k$:
 
-- **resolution events** $\{(b,d):d<\mathrm{cap}_k\}$ (features that die);
-- **resolved-by layer** $\rho_k=\max\{d:(b,d),\,d<\mathrm{cap}_k\}$;
-- **unresolved (essential)** $u_k=\#\{(b,d):d=\mathrm{cap}_k\}$ (for $H_1$, the failure flag);
+- **resolution events** $\{(b,d):d<\infty\}$ (features that die, including a death at
+  the last tracked layer $\mathrm{cap}_k$);
+- **resolved-by layer** $\rho_k=\max\{d:(b,d),\,d<\infty\}$;
+- **unresolved (essential)** $u_k=\#\{(b,d):d=\infty\}$ (for $H_1$, the failure flag).
+  Essential bars are drawn up to $\mathrm{cap}_k$, but essentiality is decided on the raw
+  (infinite) death, never on the capped value;
 - **onset layers** $\{b\}$.
 
 **Remark 2.** An optional `significance=True` path additionally qualifies bars by
@@ -211,18 +215,30 @@ and is unused by the experiments; the no-resampling reading above is the method.
 
 ---
 
-## 6. Convergence depth and the prunable tail
+## 6. Active transitions, stages and redundancy $R$ (the reading used in the paper)
 
-**Construction 14.** Over both dimensions of the single barcode,
-$$d^\*=\max\{\,b,\ d\cdot\mathbf 1[d<\mathrm{cap}_k]\,:\ (b,d)\in\mathrm{Dgm}^{\mathrm{MLP}}_k\},$$
-the last layer carrying any **genuine birth or finite (real) death**. Essential bars
-(capped at the last layer) contribute only their birth, never inflating $d^\*$. The
-**inert / prunable tail** is $\{d^\*+1,\dots,L-1\}$: trailing representations across
-which no feature is born or dies, i.e. the same identities are carried unchanged.
+**Construction 14 (active transition).** Fix the tracked degrees $D$ ($D=\{0\}$ for an
+$H_0$ reading: cardio, ResNet, ViT; $H_1$ is tracked where loops are read, COIL). The
+transition $i-1\to i$ is **active** if some bar of $\mathrm{Dgm}^{\mathrm{MLP}}_k$,
+$k\in D$, is born at $i$ or has a finite death at $i$; otherwise it is **inert** (the
+induced maps in the tracked degrees are isomorphisms).
 
-**Remark 3 (robustness).** $d^\*$ is read per scale scheme ($\varepsilon^{H_0}$,
-$\varepsilon^{H_1}$, or manual). Feature *counts* vary with the scale; the prunable
-tail is typically stable across schemes — that stability is itself a reported result.
+**Construction 14b (stages, collapsible blocks, $R$).** The active transitions split the
+representations $0,\dots,L-1$ into maximal contiguous **stages**; a stage of length
+$\ge 2$ is a **collapsible block**. With $L=m+2$ representations,
+$$R=\sum_{S}(|S|-1)=(L-1)-\#\{\text{active}\}=m+1-\#\{\text{active}\},$$
+the number of removable layers, and the **collapsed depth** is the number of stages. A
+block is collapsed to one representative: its first layer, or the output for a block that
+ends at the output (`collapsed_hidden_widths`), so exactly $R$ hidden layers are removed.
+Code: `convergence_depth(..., significance=False, degrees=D)["redundancy"]`
+(`collapsible_blocks`); the composed / strided $H_0$ tower
+(`bipersistence.composed_h0_reading`) and `transformer_study/topology.py` compute the same
+quantity.
+
+**Remark 3 (legacy tail depth).** `convergence_depth` also returns
+$d^\*=\max\{b,\ d\cdot\mathbf 1[d<\infty]\}$, the last layer with any event, and the
+trailing inert run after it. This tail reading predates the collapsible blocks (which may
+also be interior) and is not used for any number in the paper.
 
 ---
 
@@ -261,17 +277,18 @@ has not linearised the data (a concrete failure signal).
 
 ---
 
-## 9. Pruning validation (empirical falsifier of $d^\*$)
+## 9. Validation of a collapse (MLPs)
 
-**Construction 19.** Representations are $[\text{input},h_1,\dots,h_m,\text{output}]$,
-so $d^\*$ hidden layers do the topological work. Build the **pruned** network with
-hidden widths `hidden_widths[:d*]` (inert tail removed), retrain from scratch under
-the same data/seed/epochs, and compare test accuracy to the full network. A **control**
-at `hidden_widths[:d*-1]` (one layer shorter, cutting into the working region) is also
-retrained. The claim is supported iff pruned $\approx$ full while the control degrades
-— accuracy, not topology, adjudicates inertness. (Implemented for the trained-MLP
-datasets; not applicable to the pretrained ResNet family or to the loop-preserving
-autoencoder, where accuracy is not the relevant metric.)
+**Construction 19.** For a trained MLP, collapse every block of Construction 14b
+(`collapsed_hidden_widths`), retrain the shallower network from scratch under the same
+data, seed and epochs, and compare test accuracy with the full network. Iterating
+(train, collapse, retrain) until $R=0$ gives the paper's iterated collapse
+(`experiments/cardio.py --iterative`). Matched-depth baselines remove the same number of
+layers by random position or by highest adjacent CKA (`--baseline-trials`); for the COIL
+autoencoder the encoder-depth sweep is compared with reconstruction-only and CKA depth
+selection (`experiments/coil100.py --collapse-ae --baselines`). Accuracy, not topology,
+adjudicates. For pretrained ResNets and ViTs no collapse is claimed; the ViT study reports
+a retrain-free removal test only (`transformer_study/layerdrop.py`).
 
 ---
 
@@ -283,9 +300,9 @@ autoencoder, where accuracy is not the relevant metric.)
 3. **Two towers + barcodes.** Pullback tower (C2) at $\{\varepsilon^{H_0}_i\}$ and at
    $\{\varepsilon^{H_1}_i\}$ $\Rightarrow$ two MLP barcodes.
 4. **Layer axis.** Read each barcode directly, no resampling (C13).
-5. **Convergence.** $d^\*$ and inert tail per scheme (C14); carrier $\kappa$ (C16).
+5. **Reading.** Active transitions, stages, collapsible blocks, $R$, collapsed depth (C14, C14b).
 6. **Corroborate.** Cross-check (C17); output anomaly (C18).
-7. **Validate.** Pruned retrain vs full and control (C19).
+7. **Validate.** Collapse + retrain vs full, matched-depth baselines (C19).
 
 ---
 
@@ -298,10 +315,11 @@ autoencoder, where accuracy is not the relevant metric.)
 | $n^{H_0}_{\mathrm{sig}},n^{H_1}_{\mathrm{sig}}$, flags | — | significant counts; tiers $\{1,2,3\}$; {capped, fallback (tier 3), sub-$\tau$ (tier 2), degenerate} |
 | $\mathrm{Dgm}^{\mathrm{MLP}}_k$ | layer | the two barcodes (per scheme) |
 | $\rho_k$, $u_k$ | layer | resolved-by layer; unresolved/essential count |
-| $d^\*$, inert tail | layer | convergence depth, prunable layers |
+| active transitions, stages, $R$, collapsed depth | layer | the reading of the tower (C14, C14b) |
+| $d^\*$, inert tail | layer | legacy tail depth (Remark 3; not used in the paper) |
 | $\kappa$ | — | carrier ($H_1$ vs $H_0$) |
 | cross-check $W_\infty$ | scale | corroboration of $d^\*$ |
-| pruned vs full / control acc | — | empirical prunability (C19) |
+| collapsed vs full / baselines acc | — | validation of a collapse (C19) |
 
 ---
 
@@ -320,9 +338,10 @@ knob: lower $\alpha\Rightarrow$ higher $\tau\Rightarrow$ fewer significant featu
 | $R,\gamma,a_{\min}$ | `CONV_N_RESAMPLE`, `CONV_SUBSAMPLE_FRAC`, `AGREEMENT_MIN` | $50,\,0.8,\,0.8$ | **only** for the optional `significance=True` path (Remark 2) |
 
 **Remark 4.** $B$ controls only the precision of $\tau$; robust quantities ($d^\*$,
-well-separated features) are invariant to it. Per-dataset $\alpha$ matters: cardio
-uses a low $\alpha$ (fewer noise $H_0$); COIL's loops are weak, so a higher
-$\alpha\,(0.05)$ captures more of them.
+well-separated features) are invariant to it. The paper's pre-committed levels are
+$\alpha=0.05$ (cardio, COIL) and $\alpha=0.01$ (ResNet, ViT), with $B=100$ throughout.
+Note that at $\alpha B=1$ the threshold is `np.quantile` with linear interpolation, i.e.
+close to the second-largest of the $B$ distances, not their maximum.
 
 ---
 
@@ -337,9 +356,9 @@ $\alpha\,(0.05)$ captures more of them.
 4. **Saturated late layers** give $\tau\to0$ (flagged degenerate); the $H_0$ tail cap
    prevents $\varepsilon$ landing in the merged tail. Fallback layers are honest "no
    significant structure", not a bug.
-5. **Compact networks** (e.g. ResNet) show $d^\*\approx L-1$ with a short inert tail:
-   the honest reading is "uses nearly full depth"; pruning is **not** claimed there.
-6. **Run-to-run variation.** Trained-from-scratch nets can shift $d^\*$ by a layer
+5. **Pretrained networks** (ResNet, ViT): merging is distributed through depth and $R$
+   is a descriptive diagnostic; no pruning or compression is claimed there.
+6. **Run-to-run variation.** Trained-from-scratch nets can shift the blocks by a layer
    across seeds when late layers sit at the significance boundary; report the range or
    fix the seed.
 
@@ -355,7 +374,8 @@ $\alpha\,(0.05)$ captures more of them.
 | manual override | C12 | `ltep.pipeline.parse_manual_epsilons` |
 | per-dataset $\alpha$ | §12 | `ltep.pipeline.set_alpha` |
 | pullback tower + barcode | C2 | `ltep.pipeline.mlp_persistence` |
-| barcode reading + $d^\*$ | C13–C14 | `ltep.pipeline.convergence_depth(significance=False)` |
+| barcode reading, stages, $R$ | C13–C14b | `ltep.pipeline.convergence_depth(significance=False, degrees=...)["redundancy"]`, `collapsible_blocks`, `collapsed_hidden_widths` |
+| composed (strided) $H_0$ tower, bi-persistence band | — | `ltep.bipersistence.{composed_h0_reading, bipersistence_band}` |
 | signal / simplification / carrier | C16 | `ltep.pipeline.{signal,simplification,carrier}_dimension` |
 | cross-check / output anomaly | C17 / C18 | `ltep.pipeline.{cross_check_bottleneck, output_loop_anomaly}` |
 | report | — | `ltep.pipeline.pretty_print`; `ltep.output` (per-run folder + log + params) |

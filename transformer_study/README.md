@@ -23,6 +23,7 @@ collapsed depth).
 | patch-token tower | `extract_patches.py`, `patch_tower.py` | `patch_tower.{log,json}` |
 | trajectory flow coloured by superclass | `vit_trajectory.py` | figure |
 | figures of the paper from the saved readings | `replot_vit.py` | `figures/*.png` |
+| tables of the paper (R, collapsed depth, noise, probe; removal) from the saved readings | `tables_vit.py` | printed tables |
 
 ## Run
 
@@ -46,13 +47,21 @@ python patch_tower.py patches_vitB.npz
 
 # figures from the saved readings in server_results/ (no model needed)
 python replot_vit.py
+python tables_vit.py
 
 python test_synthetic.py     # pipeline sanity check, no model needed
 ```
 
-`run.py` writes a constant `embed` node first; the readings in the paper drop it (25
-representations). `replot_vit.py` and `sweep_guards_vit.py` do this when they read the
-saved files, so the bootstrap draws are those of the saved runs.
+The input token (`embed`) is the same vector for every image and is not a node of the
+tower (25 representations). `run.py` still extracts it and draws its bootstrap band, so the
+random draws are those of the saved runs, but reads the tower without it; under the clamp
+its edge set equals that of `attn_1`, so dropping it removes exactly one always-inert
+transition. Runs saved before this change store it as node 0; `replot_vit.py`,
+`sweep_guards_vit.py` and `tables_vit.py` drop it when they read them. The stride-2
+reading is attn_1, mlp_1, ..., mlp_12, out (14 nodes). A block that ends at the output is
+represented by the output, so its hidden sub-layers are the removable ones; `tables_vit.py`
+lists the saved removal entries whose selection predates this rule (they need `run.py`
+again with the same seeds). `--ladder` defaults to `guarded`.
 
 ## Saved readings
 

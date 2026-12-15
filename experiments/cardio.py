@@ -39,10 +39,10 @@ from ltep.datasets.cardio import (
 # PARAMETERS FOR THIS DATASET (cardiotocography) -- edit here, nowhere else
 # ============================================================================
 PARAMS = dict(
-    hidden_widths=(32, 16, 8, 4),   # the intentionally deep MLP to diagnose
-    epochs=1000,
+    hidden_widths=(64, 32, 16, 8, 8, 8, 8, 8),   # the over-deep MLP of the paper
+    epochs=2000,
     seed=1234,
-    alpha=0.01,                     # scale-axis significance (cardio: low -> fewer noise H0)
+    alpha=0.05,                     # scale-axis significance pre-committed for cardio (paper)
     max_hom_dim=0,                  # H0-only by default (cardio is the H0 exemplar)
     analysis_points=300,            # target size of the delta-net topology cloud (was ~99
                                     # at sqdist=0.5); more points -> tighter deep-layer tau
@@ -87,13 +87,14 @@ def print_barcode_readout(conv):
     caps = pl._caps(conv["n_layers"], conv.get("exclude_output", True))
     for k, name in [(1, "H1 loops"), (0, "H0 components")]:
         bars = np.asarray(conv["ref_bars"][k], float).reshape(-1, 2)
-        ess = int(np.sum(bars[:, 1] >= caps[k])) if bars.size else 0
-        finite = int(np.sum(bars[:, 1] < caps[k])) if bars.size else 0
+        essm = np.asarray(conv.get("ref_essential", {}).get(k, bars[:, 1] >= caps[k] if bars.size else []), bool)
+        ess = int(essm.sum()) if bars.size else 0
+        finite = int(len(bars) - ess)
         print(f"\n  {name}  (cap={caps[k]}): {len(bars)} bars "
               f"({finite} resolved, {ess} essential/preserved)")
-        for b, d in bars:
+        for (b, d), e in zip(bars, essm):
             b, d = int(round(b)), int(round(d))
-            mark = "* essential" if d >= caps[k] else ""
+            mark = "* essential" if e else ""
             print(f"     {b} -> {d}  {mark}")
     print(f"\n  d* = {conv['d_star']}  of {conv['n_layers']-1} transitions")
     print(f"  prunable stable-topology tail (no births/deaths): {conv['inert_layers']}")

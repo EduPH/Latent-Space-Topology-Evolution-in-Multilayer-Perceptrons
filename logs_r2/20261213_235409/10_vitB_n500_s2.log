@@ -1,0 +1,132 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 30940.57it/s]
+[cifar10 s=0] beta0 clamped=[239, 239, 112, 100, 93, 73, 60, 38, 36, 31, 26, 15, 10, 10]
+            beta0 unclamped=[3, 17, 2, 2, 4, 3, 4, 2, 2, 2, 3, 9, 3, 10]
+            edge survival=[0.02, 0.05, 0.03, 0.04, 0.07, 0.1, 0.23, 0.23, 0.28, 0.3, 0.59, 0.99, 0.96, 1.0]
+            tiers=[2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1]
+[cifar10 s=0] time: eps-band 116.0s, tower+persistence 0.1s
+[cifar10 s=0] R=2 collapsed=12 active=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] attribution={'mlp': 11} zero-shot=0.978
+[cifar10 s=1] beta0 clamped=[199, 199, 179, 139, 131, 58, 56, 52, 37, 30, 26, 2, 2, 1]
+            beta0 unclamped=[2, 2, 10, 3, 14, 2, 2, 2, 2, 2, 2, 2, 1, 1]
+            edge survival=[0.01, 0.01, 0.04, 0.02, 0.09, 0.04, 0.09, 0.14, 0.25, 0.28, 0.51, 0.99, 0.99, 1.0]
+            tiers=[2, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 1, 1]
+[cifar10 s=1] time: eps-band 116.5s, tower+persistence 0.1s
+[cifar10 s=1] R=2 collapsed=12 active=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13] attribution={'mlp': 10, 'out': 1} zero-shot=0.972
+[cifar10 s=2] beta0 clamped=[360, 233, 207, 204, 164, 145, 87, 66, 45, 27, 12, 5, 3, 1]
+            beta0 unclamped=[30, 4, 2, 5, 2, 3, 2, 3, 3, 2, 2, 4, 3, 1]
+            edge survival=[0.04, 0.02, 0.01, 0.04, 0.05, 0.1, 0.16, 0.27, 0.33, 0.34, 0.58, 0.99, 1.0, 1.0]
+            tiers=[2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1]
+[cifar10 s=2] time: eps-band 116.2s, tower+persistence 0.1s
+[cifar10 s=2] R=0 collapsed=14 active=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] attribution={'mlp': 12, 'out': 1} zero-shot=0.974
+[cifar10 s=3] beta0 clamped=[321, 321, 179, 164, 151, 110, 41, 35, 34, 26, 21, 13, 10, 3]
+            beta0 unclamped=[4, 25, 2, 5, 7, 5, 3, 2, 4, 2, 2, 13, 10, 3]
+            edge survival=[0.02, 0.05, 0.03, 0.04, 0.12, 0.14, 0.18, 0.24, 0.27, 0.31, 0.6, 1.0, 1.0, 1.0]
+            tiers=[2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1]
+[cifar10 s=3] time: eps-band 114.4s, tower+persistence 0.1s
+[cifar10 s=3] R=1 collapsed=13 active=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] attribution={'mlp': 11, 'out': 1} zero-shot=0.990
+[cifar10 s=4] beta0 clamped=[400, 380, 314, 314, 306, 126, 92, 78, 53, 42, 25, 15, 15, 15]
+            beta0 unclamped=[29, 18, 2, 3, 2, 2, 3, 7, 2, 2, 2, 2, 1, 15]
+            edge survival=[0.03, 0.02, 0.01, 0.02, 0.02, 0.12, 0.18, 0.31, 0.29, 0.39, 0.6, 0.96, 0.91, 1.0]
+            tiers=[2, 1, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 1, 2]
+[cifar10 s=4] time: eps-band 115.8s, tower+persistence 0.1s
+[cifar10 s=4] R=3 collapsed=11 active=[1, 2, 4, 5, 6, 7, 8, 9, 10, 11] attribution={'mlp': 10} zero-shot=0.964
+[plots] skipped: x and y must have same first dimension, but have shapes (13,) and (25,)
+{
+ "R_mean": 1.6,
+ "R_std": 1.019803902718557,
+ "collapsed_mean": 12.4,
+ "collapsed_std": 1.019803902718557,
+ "n_nodes": 14,
+ "attribution": {
+  "mlp": {
+   "mean": 10.8,
+   "std": 0.7483314773547882
+  },
+  "out": {
+   "mean": 1.0,
+   "std": 0.0
+  }
+ },
+ "tiers": [
+  [
+   2,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  [
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  [
+   2,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  [
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2
+  ]
+ ]
+}

@@ -11,7 +11,7 @@ import json
 @dataclass
 class Config:
     # ---- model / data -------------------------------------------------------
-    arch: str = "lm"                           # "lm" (decoder LM, last-token rows) | "vit" (CLS-token rows, CIFAR-10)
+    arch: str = "vit"                          # "vit" (CLS-token rows, CIFAR-10; the paper's study) | "lm" (decoder LM pre-check)
     model_name: str = "Qwen/Qwen2.5-0.5B"      # sequential pre-norm decoder (attn -> mlp)
     vit_model: str = "aaraki/vit-base-patch16-224-in21k-finetuned-cifar10"
     dtype: str = "float32"                     # extraction precision; float32 keeps distances exact

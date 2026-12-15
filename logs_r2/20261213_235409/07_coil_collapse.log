@@ -1,0 +1,312 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797236808.312489  929186 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797236808.366439  929186 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797236809.522007  929186 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+W0000 00:00:1797236811.462120  929186 gpu_device.cc:2365] Cannot dlopen some GPU libraries. Please make sure the missing libraries mentioned above are installed properly if you would like to use GPU. Follow the guide at https://www.tensorflow.org/install/gpu for how to download and setup the required libraries for your platform.
+Skipping registering GPU devices...
+I0000 00:00:1797236811.579713  929300 tf_record_dataset_op.cc:396] The default buffer size is 262144, which is overridden by the user specified `buffer_size` of 8388608
+loaded via tfds: (1440, 64, 64, 3), 20 objects
+
+=== object selection by loop strength (scan 20 -> keep 5) ===
+  object loop strengths (raw, longest H1):
+     obj   1: 0.4026  <- kept
+     obj  11: 0.3626  <- kept
+     obj  12: 0.3575  <- kept
+     obj   8: 0.3568  <- kept
+     obj   5: 0.2074  <- kept
+     obj   2: 0.2053
+     obj  14: 0.1634
+     obj   9: 0.1441
+     obj   0: 0.1214
+     obj   7: 0.1082
+     obj   6: 0.1057
+     obj  17: 0.0876
+     obj  18: 0.0869
+     obj  10: 0.0597
+     obj  19: 0.0566
+     obj  15: 0.0317
+     obj   3: 0.0178
+     obj  13: 0.0029
+     obj   4: 0.0000
+     obj  16: 0.0000
+  selected 5 objects [1, 5, 8, 11, 12] -> remapped to 0..4
+
+=== (V) INPUT-LOOP VERIFICATION (known H1, per object) ===
+object |  raw b1  raw loop |  pca b1  pca loop
+     0 |       2    0.4026 |       2    0.4565
+     1 |       3    0.2074 |       5    0.2411
+     2 |       3    0.3568 |       3    0.4188
+     3 |      12    0.3626 |      10    0.4120
+     4 |       4    0.3575 |       4    0.4159
+  mean longest-H1 bar: RAW=0.3374  PCA=0.3889
+  EXPECT: a single persistent loop per object (b1~1, large bar) in RAW; PCA tends to smear it (off-circle linear directions) -> raw is the COIL preprocessing of record.
+  saved coil_input_loop.png
+
+======================================================================
+AE ENCODER COLLAPSE -- 5 seed(s) (retrain shallower; keep recon + loops)
+======================================================================
+  seed 0 enc_depth 5: recon 0.00132  loops 5/5  bar 0.3491
+  seed 0 enc_depth 4: recon 0.00104  loops 4/5  bar 0.2891
+  seed 0 enc_depth 3: recon 0.00078  loops 5/5  bar 0.3876
+  seed 0 enc_depth 2: recon 0.00143  loops 5/5  bar 0.3488
+  seed 0 enc_depth 1: recon 0.00081  loops 5/5  bar 0.3645
+  seed 1 enc_depth 5: recon 0.00092  loops 5/5  bar 0.3488
+  seed 1 enc_depth 4: recon 0.00122  loops 5/5  bar 0.3406
+  seed 1 enc_depth 3: recon 0.00083  loops 5/5  bar 0.3617
+  seed 1 enc_depth 2: recon 0.00086  loops 5/5  bar 0.3754
+  seed 1 enc_depth 1: recon 0.00079  loops 5/5  bar 0.3120
+  seed 2 enc_depth 5: recon 0.00107  loops 5/5  bar 0.3747
+  seed 2 enc_depth 4: recon 0.00103  loops 5/5  bar 0.3761
+  seed 2 enc_depth 3: recon 0.00083  loops 5/5  bar 0.3487
+  seed 2 enc_depth 2: recon 0.00079  loops 5/5  bar 0.3286
+  seed 2 enc_depth 1: recon 0.00088  loops 5/5  bar 0.3843
+  seed 3 enc_depth 5: recon 0.00100  loops 5/5  bar 0.3870
+  seed 3 enc_depth 4: recon 0.00103  loops 5/5  bar 0.3672
+  seed 3 enc_depth 3: recon 0.00105  loops 5/5  bar 0.3314
+  seed 3 enc_depth 2: recon 0.00118  loops 5/5  bar 0.3570
+  seed 3 enc_depth 1: recon 0.00084  loops 5/5  bar 0.3532
+  seed 4 enc_depth 5: recon 0.00098  loops 5/5  bar 0.3519
+  seed 4 enc_depth 4: recon 0.00140  loops 5/5  bar 0.3650
+  seed 4 enc_depth 3: recon 0.00088  loops 5/5  bar 0.3338
+  seed 4 enc_depth 2: recon 0.00090  loops 5/5  bar 0.3645
+  seed 4 enc_depth 1: recon 0.00087  loops 5/5  bar 0.3748
+
+  ================================================================
+  SUMMARY (5 seeds, mean+/-std)
+  ================================================================
+  enc_depth |          recon MSE |   loops kept |  mean bar
+          5 | 0.00106 +/- 0.00014 |   5.0/5     |    0.3623
+          4 | 0.00115 +/- 0.00015 |   4.8/5     |    0.3476
+          3 | 0.00087 +/- 0.00009 |   5.0/5     |    0.3526
+          2 | 0.00103 +/- 0.00024 |   5.0/5     |    0.3549
+          1 | 0.00084 +/- 0.00004 |   5.0/5     |    0.3578
+
+  RECOMMENDED encoder depth = 1 of 5 (mean recon 0.00084 <= 2x best 0.00084; loops 5.0/5). Conservative (recon within 1.2x best): depth 1. Layers beyond are topologically inert AND empirically free.
+  saved /home/edu/ltep_repo/results/coil100/gs1_a24_bn32_w256_ep200_sel_20261214_082647/coil_ae_collapse_sweep.png
+
+======================================================================
+AE ENCODER-DEPTH BASELINES (criterion comparison; random drop is degenerate)
+======================================================================
+  full depth 5; best recon 0.00084; recon_tol 2.0x; loop_frac 0.5; CKA thr 0.9
+  consecutive encoder CKA (enc_i -> enc_i+1): [0.965, 0.977, 0.978, 0.981]
+
+                   criterion | rec. depth |   loops kept |     recon
+   topological (recon+loops) |          1 |        5.0/5 |   0.00084
+         reconstruction-only |          1 |        5.0/5 |   0.00084
+          representation CKA |          1 |        5.0/5 |   0.00084
+
+  verdict: criteria AGREE (topo=1, recon-only=1, CKA=1). All three collapse to the same depth: the topological reading is corroborated by a functional and a representation-similarity criterion.
+  runtime: CKA full-depth train 104.2s (recon-only reuses the sweep, no extra training)
+  saved /home/edu/ltep_repo/results/coil100/gs1_a24_bn32_w256_ep200_sel_20261214_082647/coil_baselines.json
+
+=== topology figures for the collapsed AE (enc_depth=1) ===
+  epsilon audit [d1_obj0]:
+          layer |  eps_H0 |  eps_H1 |  nH0 |  nH1
+     input_flat |   0.341 |   0.544 |    0 |    1
+          enc_1 |   0.228 |  0.437~ |    0 |    0
+     bottleneck |   0.220 |   0.448 |    0 |    1
+  [ae d1_obj0 | eps@H0] H1 bars: []  d*=0
+  [ae d1_obj0 | eps@H1] H1 bars: [[0.0, 2.0]]  d*=0
+  saved coil_ae_d1_obj0 layer_diagrams + barcodes (H0,H1); d* from eps@H1
+  embedding loop count (d1_obj0)   target Betti1 = 1
+         layer | Betti1 (full cloud)
+    input_flat |                   2
+         enc_1 |                   2
+    bottleneck |                   2
+  saved coil_ae_d1_obj0_embedding_diagram.png  (embedding Betti1 = 2, target 1)
+  saved coil_ae_d1_obj0_embedding_isomap.png  (visual loop check, coloured by angle)
+  epsilon audit [d1_obj1]:
+          layer |  eps_H0 |  eps_H1 |  nH0 |  nH1
+     input_flat |   0.596 |  0.717~ |   10 |    0
+          enc_1 |   0.561 |  0.745~ |    9 |    0
+     bottleneck |   0.416 |  0.701~ |    6 |    0
+  [ae d1_obj1 | eps@H0] H1 bars: []  d*=0
+  [ae d1_obj1 | eps@H1] H1 bars: [[0.0, 2.0], [0.0, 2.0]]  d*=0
+  saved coil_ae_d1_obj1 layer_diagrams + barcodes (H0,H1); d* from eps@H1
+  embedding loop count (d1_obj1)   target Betti1 = 1
+         layer | Betti1 (full cloud)
+    input_flat |                   2
+         enc_1 |                   2
+    bottleneck |                   3
+  saved coil_ae_d1_obj1_embedding_diagram.png  (embedding Betti1 = 3, target 1)
+  saved coil_ae_d1_obj1_embedding_isomap.png  (visual loop check, coloured by angle)
+  epsilon audit [d1_obj2]:
+          layer |  eps_H0 |  eps_H1 |  nH0 |  nH1
+     input_flat |   0.460 |  0.623~ |    2 |    0
+          enc_1 |   0.347 |  0.490~ |    0 |    0
+     bottleneck |   0.331 |  0.480~ |    0 |    0
+  [ae d1_obj2 | eps@H0] H1 bars: []  d*=0
+  [ae d1_obj2 | eps@H1] H1 bars: [[1.0, 2.0], [0.0, 2.0], [0.0, 2.0]]  d*=1
+  saved coil_ae_d1_obj2 layer_diagrams + barcodes (H0,H1); d* from eps@H1
+  embedding loop count (d1_obj2)   target Betti1 = 1
+         layer | Betti1 (full cloud)
+    input_flat |                   3
+         enc_1 |                   3
+    bottleneck |                   3
+  saved coil_ae_d1_obj2_embedding_diagram.png  (embedding Betti1 = 3, target 1)
+  saved coil_ae_d1_obj2_embedding_isomap.png  (visual loop check, coloured by angle)
+  epsilon audit [d1_obj3]:
+          layer |  eps_H0 |  eps_H1 |  nH0 |  nH1
+     input_flat |   0.389 |  0.590~ |   10 |    0
+          enc_1 |   0.342 |  0.516~ |    4 |    0
+     bottleneck |   0.335 |  0.532~ |    4 |    0
+  [ae d1_obj3 | eps@H0] H1 bars: []  d*=1
+  [ae d1_obj3 | eps@H1] H1 bars: [[0.0, 2.0]]  d*=0
+  saved coil_ae_d1_obj3 layer_diagrams + barcodes (H0,H1); d* from eps@H1
+  embedding loop count (d1_obj3)   target Betti1 = 1
+         layer | Betti1 (full cloud)
+    input_flat |                   1
+         enc_1 |                   1
+    bottleneck |                   1
+  saved coil_ae_d1_obj3_embedding_diagram.png  (embedding Betti1 = 1, target 1)
+  saved coil_ae_d1_obj3_embedding_isomap.png  (visual loop check, coloured by angle)
+  epsilon audit [d1_obj4]:
+          layer |  eps_H0 |  eps_H1 |  nH0 |  nH1
+     input_flat |   0.394 |  0.587~ |   11 |    0
+          enc_1 |   0.310 |  0.513~ |    0 |    0
+     bottleneck |   0.365 |  0.511~ |    0 |    0
+  [ae d1_obj4 | eps@H0] H1 bars: []  d*=2
+  [ae d1_obj4 | eps@H1] H1 bars: [[1.0, 2.0], [0.0, 2.0], [0.0, 2.0], [0.0, 2.0], [0.0, 2.0]]  d*=2
+  saved coil_ae_d1_obj4 layer_diagrams + barcodes (H0,H1); d* from eps@H1
+  embedding loop count (d1_obj4)   target Betti1 = 1
+         layer | Betti1 (full cloud)
+    input_flat |                   7
+         enc_1 |                   6
+    bottleneck |                   6
+  saved coil_ae_d1_obj4_embedding_diagram.png  (embedding Betti1 = 6, target 1)
+  saved coil_ae_d1_obj4_embedding_isomap.png  (visual loop check, coloured by angle)
+
+  -- runtime (enc_depth=1); 5 objects, ~24 pts each, B=100 bootstrap --
+             stage |   mean s |   std s
+       AE training |   100.86 |       -
+      epsilon band |     2.55 |    0.06
+   MLP persistence |   0.0264 |  0.0099
+   analysis/object |     2.57 |    (epsilon + persistence; the topology cost)
+
+=== topology figures for the collapsed AE (enc_depth=5) ===
+  epsilon audit [d5_obj0]:
+          layer |  eps_H0 |  eps_H1 |  nH0 |  nH1
+     input_flat |   0.341 |   0.544 |    0 |    1
+          enc_1 |   0.167 |  0.404~ |    0 |    0
+          enc_2 |   0.184 |  0.422~ |    0 |    0
+          enc_3 |   0.205 |   0.469 |    0 |    1
+          enc_4 |   0.232 |   0.474 |    0 |    1
+          enc_5 |   0.235 |   0.476 |    0 |    1
+     bottleneck |   0.247 |   0.493 |    0 |    1
+  [ae d5_obj0 | eps@H0] H1 bars: []  d*=6
+  [ae d5_obj0 | eps@H1] H1 bars: [[0.0, 6.0]]  d*=0
+  saved coil_ae_d5_obj0 layer_diagrams + barcodes (H0,H1); d* from eps@H1
+  embedding loop count (d5_obj0)   target Betti1 = 1
+         layer | Betti1 (full cloud)
+    input_flat |                   2
+         enc_1 |                   2
+         enc_2 |                   2
+         enc_3 |                   2
+         enc_4 |                   2
+         enc_5 |                   2
+    bottleneck |                   2
+  saved coil_ae_d5_obj0_embedding_diagram.png  (embedding Betti1 = 2, target 1)
+  saved coil_ae_d5_obj0_embedding_isomap.png  (visual loop check, coloured by angle)
+  epsilon audit [d5_obj1]:
+          layer |  eps_H0 |  eps_H1 |  nH0 |  nH1
+     input_flat |   0.596 |  0.717~ |   10 |    0
+          enc_1 |   0.431 |  0.322~ |    4 |    0
+          enc_2 |   0.376 |  0.353~ |    5 |    0
+          enc_3 |   0.450 |  0.382~ |    3 |    0
+          enc_4 |   0.552 |  0.423~ |   11 |    0
+          enc_5 |   0.627 |  0.443~ |   12 |    0
+     bottleneck |   0.599 |  0.424~ |   12 |    0
+  [ae d5_obj1 | eps@H0] H1 bars: [[0.0, 3.0], [0.0, 3.0], [0.0, 3.0], [3.0, 4.0], [6.0, 6.0], [4.0, 6.0]]  d*=6
+  [ae d5_obj1 | eps@H1] H1 bars: [[0.0, 6.0], [0.0, 6.0], [5.0, 6.0]]  d*=6
+  saved coil_ae_d5_obj1 layer_diagrams + barcodes (H0,H1); d* from eps@H1
+  embedding loop count (d5_obj1)   target Betti1 = 1
+         layer | Betti1 (full cloud)
+    input_flat |                   2
+         enc_1 |                   4
+         enc_2 |                   4
+         enc_3 |                   4
+         enc_4 |                   2
+         enc_5 |                   3
+    bottleneck |                   3
+  saved coil_ae_d5_obj1_embedding_diagram.png  (embedding Betti1 = 3, target 1)
+  saved coil_ae_d5_obj1_embedding_isomap.png  (visual loop check, coloured by angle)
+  epsilon audit [d5_obj2]:
+          layer |  eps_H0 |  eps_H1 |  nH0 |  nH1
+     input_flat |   0.460 |  0.623~ |    2 |    0
+          enc_1 |   0.286 |  0.478~ |    0 |    0
+          enc_2 |   0.326 |  0.513~ |    0 |    0
+          enc_3 |   0.336 |  0.518~ |    0 |    0
+          enc_4 |   0.360 |   0.519 |    0 |    1
+          enc_5 |   0.321 |  0.532~ |    0 |    0
+     bottleneck |   0.312 |  0.539~ |    0 |    0
+  [ae d5_obj2 | eps@H0] H1 bars: []  d*=3
+  [ae d5_obj2 | eps@H1] H1 bars: [[0.0, 6.0], [0.0, 6.0], [6.0, 6.0]]  d*=6
+  saved coil_ae_d5_obj2 layer_diagrams + barcodes (H0,H1); d* from eps@H1
+  embedding loop count (d5_obj2)   target Betti1 = 1
+         layer | Betti1 (full cloud)
+    input_flat |                   3
+         enc_1 |                   3
+         enc_2 |                   3
+         enc_3 |                   3
+         enc_4 |                   3
+         enc_5 |                   3
+    bottleneck |                   4
+  saved coil_ae_d5_obj2_embedding_diagram.png  (embedding Betti1 = 4, target 1)
+  saved coil_ae_d5_obj2_embedding_isomap.png  (visual loop check, coloured by angle)
+  epsilon audit [d5_obj3]:
+          layer |  eps_H0 |  eps_H1 |  nH0 |  nH1
+     input_flat |   0.389 |  0.590~ |   10 |    0
+          enc_1 |   0.337 |  0.454~ |    2 |    0
+          enc_2 |   0.358 |  0.508~ |    4 |    0
+          enc_3 |   0.321 |  0.529~ |    0 |    0
+          enc_4 |   0.392 |  0.553~ |    3 |    0
+          enc_5 |   0.429 |  0.601~ |    2 |    0
+     bottleneck |   0.342 |  0.556~ |    0 |    0
+  [ae d5_obj3 | eps@H0] H1 bars: []  d*=4
+  [ae d5_obj3 | eps@H1] H1 bars: [[0.0, 6.0]]  d*=0
+  saved coil_ae_d5_obj3 layer_diagrams + barcodes (H0,H1); d* from eps@H1
+  embedding loop count (d5_obj3)   target Betti1 = 1
+         layer | Betti1 (full cloud)
+    input_flat |                   1
+         enc_1 |                   1
+         enc_2 |                   1
+         enc_3 |                   1
+         enc_4 |                   1
+         enc_5 |                   1
+    bottleneck |                   1
+  saved coil_ae_d5_obj3_embedding_diagram.png  (embedding Betti1 = 1, target 1)
+  saved coil_ae_d5_obj3_embedding_isomap.png  (visual loop check, coloured by angle)
+  epsilon audit [d5_obj4]:
+          layer |  eps_H0 |  eps_H1 |  nH0 |  nH1
+     input_flat |   0.394 |  0.587~ |   11 |    0
+          enc_1 |   0.258 |  0.443~ |    0 |    0
+          enc_2 |   0.260 |  0.473~ |    0 |    0
+          enc_3 |   0.354 |  0.489~ |    0 |    0
+          enc_4 |   0.349 |  0.507~ |    0 |    0
+          enc_5 |   0.334 |  0.564~ |    0 |    0
+     bottleneck |   0.334 |  0.535~ |    0 |    0
+  [ae d5_obj4 | eps@H0] H1 bars: []  d*=6
+  [ae d5_obj4 | eps@H1] H1 bars: [[0.0, 5.0], [6.0, 6.0], [0.0, 6.0], [6.0, 6.0]]  d*=6
+  saved coil_ae_d5_obj4 layer_diagrams + barcodes (H0,H1); d* from eps@H1
+  embedding loop count (d5_obj4)   target Betti1 = 1
+         layer | Betti1 (full cloud)
+    input_flat |                   7
+         enc_1 |                   4
+         enc_2 |                   4
+         enc_3 |                   4
+         enc_4 |                   5
+         enc_5 |                   7
+    bottleneck |                   5
+  saved coil_ae_d5_obj4_embedding_diagram.png  (embedding Betti1 = 5, target 1)
+  saved coil_ae_d5_obj4_embedding_isomap.png  (visual loop check, coloured by angle)
+
+  -- runtime (enc_depth=5); 5 objects, ~24 pts each, B=100 bootstrap --
+             stage |   mean s |   std s
+       AE training |   104.04 |       -
+      epsilon band |     4.07 |    0.08
+   MLP persistence |   0.0423 |  0.0187
+   analysis/object |     4.11 |    (epsilon + persistence; the topology cost)
+
+Done (AE collapse). Output: /home/edu/ltep_repo/results/coil100/gs1_a24_bn32_w256_ep200_sel_20261214_082647

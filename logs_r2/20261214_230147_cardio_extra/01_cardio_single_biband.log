@@ -1,0 +1,164 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797289311.296145 1197136 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797289311.358267 1197136 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797289312.887874 1197136 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+W0000 00:00:1797289313.198814 1197136 gpu_device.cc:2365] Cannot dlopen some GPU libraries. Please make sure the missing libraries mentioned above are installed properly if you would like to use GPU. Follow the guide at https://www.tensorflow.org/install/gpu for how to download and setup the required libraries for your platform.
+Skipping registering GPU devices...
+Dataset shape: (2126, 21)  class balance: [1097 1029]
+
+trained 8-hidden-layer MLP, test accuracy 0.9122
+analysis cloud: 300 points (delta-net min_sqdist=0.2296, target 300; full 2126)
+representations (rows, dims): [(300, 21), (300, 64), (300, 32), (300, 16), (300, 8), (300, 8), (300, 8), (300, 8), (300, 8), (300, 1)]
+homology: up to H0
+
+--- barcode @ epsilon chosen for H0 ---
+
+======================================================================
+MLP-PERSISTENCE (single full-data barcode; significance is in the epsilon)
+======================================================================
+
+  H1 loops  (cap=8): 0 bars (0 resolved, 0 essential/preserved)
+
+  H0 components  (cap=9): 70 bars (66 resolved, 4 essential/preserved)
+     0 -> 1  
+     0 -> 1  
+     0 -> 1  
+     0 -> 1  
+     0 -> 1  
+     0 -> 1  
+     0 -> 1  
+     0 -> 1  
+     0 -> 1  
+     0 -> 1  
+     0 -> 1  
+     0 -> 1  
+     0 -> 1  
+     0 -> 1  
+     0 -> 1  
+     0 -> 1  
+     0 -> 1  
+     0 -> 1  
+     0 -> 1  
+     0 -> 1  
+     0 -> 1  
+     0 -> 1  
+     0 -> 2  
+     0 -> 2  
+     0 -> 2  
+     0 -> 2  
+     0 -> 2  
+     0 -> 2  
+     0 -> 2  
+     0 -> 3  
+     0 -> 3  
+     0 -> 3  
+     0 -> 3  
+     0 -> 3  
+     0 -> 3  
+     0 -> 3  
+     0 -> 3  
+     0 -> 3  
+     0 -> 3  
+     0 -> 3  
+     0 -> 4  
+     0 -> 4  
+     0 -> 4  
+     0 -> 4  
+     0 -> 4  
+     0 -> 4  
+     0 -> 4  
+     0 -> 4  
+     0 -> 4  
+     0 -> 4  
+     0 -> 4  
+     0 -> 4  
+     0 -> 4  
+     0 -> 4  
+     0 -> 4  
+     0 -> 4  
+     0 -> 4  
+     0 -> 4  
+     0 -> 4  
+     0 -> 5  
+     0 -> 5  
+     0 -> 5  
+     0 -> 6  
+     0 -> 7  
+     0 -> 9  
+     0 -> 9  
+     0 -> 9  * essential
+     0 -> 9  * essential
+     0 -> 9  * essential
+     0 -> 9  * essential
+
+  d* = 9  of 9 transitions
+  prunable stable-topology tail (no births/deaths): []
+
+  -- collapsible structure (reformulated d*) --
+  active transitions (work happens): [1, 2, 3, 4, 5, 6, 7, 9]
+  stages: [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 8), (9, 9)]
+  COLLAPSIBLE BLOCKS (>=2 layers, same topology): [(7, 8)]
+  redundancy R = 1 removable layer(s); collapsed depth = 9 stage(s) (of 10 representations)
+  signal      H0 (a feature is PRESENT)
+  simplification H0 (a feature is RESOLVED -> drives convergence)
+  carrier dim  H0
+======================================================================
+UNIFIED PIPELINE REPORT
+======================================================================
+pre-committed params: {'ALPHA': 0.05, 'N_BOOT': 100, 'USE_BOOTSTRAP': True, 'MAX_DIMENSION': 2, 'CONV_N_RESAMPLE': 50, 'CONV_SUBSAMPLE_FRAC': 0.8, 'AGREEMENT_MIN': 0.8}
+
+-- epsilon selection (scale axis): eps_H0 and eps_H1 per layer --
+layer |   eps_H0 |   eps_H1 |   tau_H0 |  nH0 |  nH1 | flags
+    0 |   0.9292 |      -   |   0.5104 |  181 |    0 | H0split
+    1 |   0.8875 |      -   |   0.4153 |  172 |    0 | H0split
+    2 |   0.8455 |      -   |   0.5788 |    6 |    0 | H0split
+    3 |   0.4272 |      -   |   0.6157 |    0 |    0 | H0split
+    4 |   0.4409 |      -   |   0.3598 |    2 |    0 | -
+    5 |   0.4514 |      -   |   0.3898 |    2 |    0 | -
+    6 |   0.5190 |      -   |   0.4819 |    1 |    0 | capped
+    7 |   0.2594 |      -   |   0.5305 |    0 |    0 | H0split
+    8 |   0.2032 |      -   |   0.6445 |    0 |    0 | H0split
+    9 |   0.0748 |      -   |   0.2073 |    0 |    0 | H0split
+
+-- MLP-persistence events (layer axis; PROVISIONAL (no significance)) --
+  H1 (loops):
+    events:  (none)
+    loops resolved by layer : None
+    unresolved loops        : 0  (births [])   [>0 = not untangled: FAILURE flag]
+  H0 (components):
+    events:  0->1, 0->1, 0->1, 0->1, 0->1, 0->1, 0->1, 0->1, 0->1, 0->1, 0->1, 0->1, 0->1, 0->1, 0->1, 0->1, 0->1, 0->1, 0->1, 0->1, 0->1, 0->1, 0->2, 0->2, 0->2, 0->2, 0->2, 0->2, 0->2, 0->3, 0->3, 0->3, 0->3, 0->3, 0->3, 0->3, 0->3, 0->3, 0->3, 0->3, 0->4, 0->4, 0->4, 0->4, 0->4, 0->4, 0->4, 0->4, 0->4, 0->4, 0->4, 0->4, 0->4, 0->4, 0->4, 0->4, 0->4, 0->4, 0->4, 0->5, 0->5, 0->5, 0->6, 0->7, 0->9, 0->9, 0->9*, 0->9*, 0->9*, 0->9*
+    separation settles by   : 9
+    components to the end    : 4
+
+  signal dimension (present)      : H0  (degree carrying genuine structure; read the barcode here)
+  simplification dimension        : H0  (degree actually resolved across depth -> drives d*)
+  convergence d*           : 9  (mode of per-replicate last genuine event)
+  inert / prunable layers  : []
+
+-- bottleneck cross-check (diameter-normalised H0) --
+  layers (0, 1): 0.2077
+  layers (1, 2): 0.0511
+  layers (2, 3): 0.0712
+  layers (3, 4): 0.0740
+  layers (4, 5): 0.0349
+  layers (5, 6): 0.0633
+  layers (6, 7): 0.0822
+  layers (7, 8): 0.0381
+  layers beyond d* should be ~0; a large value there contradicts d*.
+======================================================================
+
+saved /home/edu/ltep_repo/results/cardio/alpha0.05_n300_w64-32-16-8-8-8-8-8_20261214_230149/diag_layer_persistence.png and diag_mlp_persistence_<scheme>.png
+
+======================================================================
+COLLAPSE VALIDATION (retrain with collapsible blocks reduced to 1 layer)
+======================================================================
+               network |          hidden widths | test acc | note
+    full (no collapse) | (64, 32, 16, 8, 8, 8, 8, 8) |   0.9122 | 8 hidden layers
+       collapsed (R=1) | (64, 32, 16, 8, 8, 8, 8) |   0.9201 | 1 redundant layer(s) removed
+      control (1 more) |  (64, 32, 16, 8, 8, 8) |   0.9232 | cuts INTO a working stage
+
+  verdict: collapsing 1 redundant layer(s) changed test accuracy by +0.0078  (kept accuracy).
+
+  bi-persistence band: R(t)=[0, 0, 1, 1, 2, 2, 2], R@t1=1, stability=0.29; saved diag_biband.png + biband.json

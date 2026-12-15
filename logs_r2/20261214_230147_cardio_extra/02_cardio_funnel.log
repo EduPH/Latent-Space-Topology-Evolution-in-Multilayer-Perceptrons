@@ -1,0 +1,58 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797290460.017260 2103236 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797290460.077430 2103236 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797290471.118322 2103236 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+W0000 00:00:1797290472.171781 2103236 gpu_device.cc:2365] Cannot dlopen some GPU libraries. Please make sure the missing libraries mentioned above are installed properly if you would like to use GPU. Follow the guide at https://www.tensorflow.org/install/gpu for how to download and setup the required libraries for your platform.
+Skipping registering GPU devices...
+Dataset shape: (2126, 21)  class balance: [1097 1029]
+
+######################################################################
+# ITERATIVE COLLAPSE over 5 seeds (start widths=(32, 16, 8, 4))
+######################################################################
+  -- seed 0 --
+    seed 0 it0: widths=(32, 16, 8, 4) acc=0.9232 R=0 -> collapse to (32, 16, 8, 4)  [455.3s train, 107.5s eps, 2.5s pers]
+  -- seed 1 --
+    seed 1 it0: widths=(32, 16, 8, 4) acc=0.9201 R=0 -> collapse to (32, 16, 8, 4)  [450.8s train, 108.3s eps, 3.0s pers]
+  -- seed 2 --
+    seed 2 it0: widths=(32, 16, 8, 4) acc=0.8997 R=0 -> collapse to (32, 16, 8, 4)  [449.3s train, 107.7s eps, 2.8s pers]
+  -- seed 3 --
+    seed 3 it0: widths=(32, 16, 8, 4) acc=0.9201 R=1 -> collapse to (32, 16, 4)  [447.7s train, 110.0s eps, 2.7s pers]
+    seed 3 it1: widths=(32, 16, 4) acc=0.9279 R=0 -> collapse to (32, 16, 4)  [437.0s train, 91.3s eps, 2.1s pers]
+  -- seed 4 --
+    seed 4 it0: widths=(32, 16, 8, 4) acc=0.9107 R=0 -> collapse to (32, 16, 8, 4)  [449.3s train, 108.1s eps, 3.0s pers]
+
+======================================================================
+TABLE 1 -- trials at full depth (per seed)
+======================================================================
+   seed | test acc |   R |           blocks | collapsed widths
+      0 |   0.9232 |   0 |               [] | (32, 16, 8, 4)
+      1 |   0.9201 |   0 |               [] | (32, 16, 8, 4)
+      2 |   0.8997 |   0 |               [] | (32, 16, 8, 4)
+      3 |   0.9201 |   1 |         [(2, 3)] | (32, 16, 4)
+      4 |   0.9107 |   0 |               [] | (32, 16, 8, 4)
+  ---- mean acc 0.9147 +/- 0.0086, mean R 0.2 +/- 0.4; modal blocks [], modal collapsed (32, 16, 8, 4)
+
+======================================================================
+TABLE 2 -- iterative simplification (aggregated by iteration)
+======================================================================
+  iter | #seeds | #hidden (modal) |   test acc (mean+-std) |  R (mean) | modal widths
+     0 |      5 |               4 |      0.9147 +/- 0.0086 |      0.20 | (32, 16, 8, 4)
+     1 |      1 |               3 |      0.9279 +/- 0.0000 |      0.00 | (32, 16, 4)
+
+  converged hidden depth: 3.8 +/- 0.4 (from 4 layers); accuracy full 0.9147 +/- 0.0086 -> final 0.9163 +/- 0.0100
+
+======================================================================
+TABLE 3 -- runtime per stage (mean over all analyse passes)
+======================================================================
+           stage |   mean s |   std s |  mean MB
+           train |   448.24 |    5.56 |     22.4
+         epsilon |   105.48 |    6.41 |      3.2
+     persistence |     2.68 |    0.31 |      5.2
+   analysis only |   108.16 |         |   (epsilon + persistence, the topology cost; excludes training)
+  passes: 6 total over 5 seeds; N=300 analysis points, B=100 bootstrap
+
+  saved /home/edu/ltep_repo/results/cardio/alpha0.05_n300_w32-16-8-4_iter_20261214_232057/iterative_depth_accuracy.png
+
+  saved /home/edu/ltep_repo/results/cardio/alpha0.05_n300_w32-16-8-4_iter_20261214_232057/iterative_chains.json

@@ -1,0 +1,5 @@
+[2026-12-14 23:01:47] START cardio_single_biband  ->  /home/edu/ltep_repo/logs_r2/20261214_230147_cardio_extra/01_cardio_single_biband.log
+[2026-12-14 23:20:55] DONE  cardio_single_biband  (1148 s)
+[2026-12-14 23:20:55] START cardio_funnel  ->  /home/edu/ltep_repo/logs_r2/20261214_230147_cardio_extra/02_cardio_funnel.log
+[2026-12-15 00:17:12] DONE  cardio_funnel  (3377 s)
+[2026-12-15 00:17:12] ALL DONE. Logs: /home/edu/ltep_repo/logs_r2/20261214_230147_cardio_extra

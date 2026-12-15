@@ -45,7 +45,7 @@ if __name__ == "__main__":
         cells = [r for o in out if o["depth"] == d for r in o["rows"]]
         runs = [o for o in out if o["depth"] == d]
         print(f"SUMMARY COIL d={d}: cells {len(cells)} | loop in the nerve (beta1(M)>=1): "
-              f"{sum(r['b1M'] >= 1 for r in cells)} | kappa=0: {sum(r['kappa'] == 0 for r in cells)} | "
+              f"{sum((r['b1M'] or 0) >= 1 for r in cells)} | kappa=0: {sum(r['kappa'] == 0 for r in cells)} | "
               f"beta0(K)=beta0(M): {sum(r['b0K'] == r['b0M'] for r in cells)} | "
               f"runs with the loop in the nerve at every layer: "
-              f"{sum(all(r['b1M'] >= 1 for r in o['rows']) for o in runs)}/{len(runs)}", flush=True)
+              f"{sum(all((r['b1M'] or 0) >= 1 for r in o['rows']) for o in runs)}/{len(runs)}", flush=True)

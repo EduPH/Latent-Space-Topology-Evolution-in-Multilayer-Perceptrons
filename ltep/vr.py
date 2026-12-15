@@ -5,8 +5,6 @@ from gudhi import SimplexTree
 import matplotlib.pyplot as plt
 from sklearn import datasets
 import networkx as nx
-from tensorflow.keras.models import Sequential, Model
-from tensorflow.keras.layers import Dense, Input
 from scipy.spatial.distance import cdist
 from itertools import combinations
 from mpl_toolkits.mplot3d import art3d

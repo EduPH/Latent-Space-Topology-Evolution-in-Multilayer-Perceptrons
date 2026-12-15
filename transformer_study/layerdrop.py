@@ -7,7 +7,8 @@ A dropped sublayer contributes zero to the residual stream (h <- h + 0). Selecti
   angular  : k sublayers with SMALLEST per-sublayer input/output angular distance
   angular_block : the CONTIGUOUS block of k sublayers with smallest angular distance between the
              block's input and output residuals (Gromov et al. 2024, their actual criterion)
-Reconcile 'cka' with the exact rule used for the cardio matched-depth baseline before reporting.
+`cka` is the matched-depth CKA rule of the cardio baseline (highest linear CKA to the
+predecessor first).
 """
 import math, numpy as np, torch
 from datasets import load_dataset
